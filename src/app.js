@@ -6,6 +6,7 @@ const { rotaNaoEncontrada, tratarErro } = require('./middlewares/errorHandler');
 const authRoutes = require('./routes/authRoutes');
 const usuariosRoutes = require('./routes/usuariosRoutes');
 const produtosRoutes = require('./routes/produtosRoutes');
+const lotesRoutes = require('./routes/lotesRoutes');
 
 function criarApp() {
   const app = express();
@@ -18,6 +19,7 @@ function criarApp() {
   app.use('/api/auth', authRoutes);
   app.use('/api/usuarios', usuariosRoutes);
   app.use('/api/produtos', produtosRoutes);
+  app.use('/api/lotes', lotesRoutes);
 
   app.use(rotaNaoEncontrada);
   app.use(tratarErro);
