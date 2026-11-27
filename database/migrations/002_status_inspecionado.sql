@@ -1,0 +1,3 @@
+ALTER TABLE lotes DROP CONSTRAINT lotes_status_check;
+ALTER TABLE lotes ADD CONSTRAINT lotes_status_check
+  CHECK (status IN ('PENDENTE', 'EM_INSPECAO', 'INSPECIONADO', 'APROVADO', 'REPROVADO'));
