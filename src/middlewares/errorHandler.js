@@ -1,10 +1,17 @@
 const AppError = require('../utils/AppError');
+const multer = require('multer');
 
 function rotaNaoEncontrada(req, _res, next) {
   next(new AppError(`Rota não encontrada: ${req.method} ${req.originalUrl}`, 404));
 }
 
 function tratarErro(erro, _req, res, _next) {
+  if (erro instanceof multer.MulterError) {
+    const mensagem = erro.code === 'LIMIT_FILE_SIZE'
+      ? 'O arquivo excede o tamanho máximo permitido.'
+      : 'Não foi possível receber o arquivo enviado.';
+    return res.status(400).json({ mensagem });
+  }
   if (erro.code === '23505') {
     return res.status(409).json({ mensagem: 'Já existe um registro com esses dados.' });
   }

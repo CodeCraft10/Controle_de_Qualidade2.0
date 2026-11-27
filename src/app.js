@@ -10,6 +10,7 @@ const lotesRoutes = require('./routes/lotesRoutes');
 const criteriosRoutes = require('./routes/criteriosRoutes');
 const checklistsRoutes = require('./routes/checklistsRoutes');
 const inspecoesRoutes = require('./routes/inspecoesRoutes');
+const naoConformidadesRoutes = require('./routes/naoConformidadesRoutes');
 
 function criarApp() {
   const app = express();
@@ -26,6 +27,7 @@ function criarApp() {
   app.use('/api/criterios', criteriosRoutes);
   app.use('/api/checklists', checklistsRoutes);
   app.use('/api/inspecoes', inspecoesRoutes);
+  app.use('/api/nao-conformidades', naoConformidadesRoutes);
 
   app.use(rotaNaoEncontrada);
   app.use(tratarErro);
