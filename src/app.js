@@ -3,6 +3,8 @@ const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const { rotaNaoEncontrada, tratarErro } = require('./middlewares/errorHandler');
+const authRoutes = require('./routes/authRoutes');
+const usuariosRoutes = require('./routes/usuariosRoutes');
 
 function criarApp() {
   const app = express();
@@ -12,6 +14,8 @@ function criarApp() {
   app.use(morgan('dev'));
 
   app.get('/api/saude', (_req, res) => res.json({ status: 'ok' }));
+  app.use('/api/auth', authRoutes);
+  app.use('/api/usuarios', usuariosRoutes);
 
   app.use(rotaNaoEncontrada);
   app.use(tratarErro);
