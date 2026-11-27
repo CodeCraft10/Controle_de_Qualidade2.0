@@ -12,13 +12,14 @@ const checklistsRoutes = require('./routes/checklistsRoutes');
 const inspecoesRoutes = require('./routes/inspecoesRoutes');
 const naoConformidadesRoutes = require('./routes/naoConformidadesRoutes');
 const relatoriosRoutes = require('./routes/relatoriosRoutes');
+const { env } = require('./config/env');
 
 function criarApp() {
   const app = express();
   app.use(helmet());
   app.use(cors());
   app.use(express.json({ limit: '1mb' }));
-  app.use(morgan('dev'));
+  if (env.nodeEnv !== 'test') app.use(morgan('dev'));
 
   app.get('/api/saude', (_req, res) => res.json({ status: 'ok' }));
   app.use('/api/auth', authRoutes);
