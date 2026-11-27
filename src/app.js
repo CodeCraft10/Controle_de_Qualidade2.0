@@ -5,6 +5,7 @@ const morgan = require('morgan');
 const { rotaNaoEncontrada, tratarErro } = require('./middlewares/errorHandler');
 const authRoutes = require('./routes/authRoutes');
 const usuariosRoutes = require('./routes/usuariosRoutes');
+const produtosRoutes = require('./routes/produtosRoutes');
 
 function criarApp() {
   const app = express();
@@ -16,6 +17,7 @@ function criarApp() {
   app.get('/api/saude', (_req, res) => res.json({ status: 'ok' }));
   app.use('/api/auth', authRoutes);
   app.use('/api/usuarios', usuariosRoutes);
+  app.use('/api/produtos', produtosRoutes);
 
   app.use(rotaNaoEncontrada);
   app.use(tratarErro);
