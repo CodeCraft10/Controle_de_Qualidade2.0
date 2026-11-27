@@ -1,6 +1,6 @@
 const { executar, transacao } = require('../config/database');
 const AppError = require('../utils/AppError');
-const { textoObrigatorio, textoOpcional, idValido } = require('../utils/validacao');
+const { textoObrigatorio, textoOpcional, idValido, booleanoValido } = require('../utils/validacao');
 
 function validarItens(itens) {
   if (!Array.isArray(itens) || !itens.length) throw new AppError('O checklist deve possuir ao menos um critério.');
@@ -8,7 +8,7 @@ function validarItens(itens) {
   if (new Set(ids).size !== ids.length) throw new AppError('Um critério não pode ser repetido no checklist.');
   return itens.map((item, indice) => ({
     criterioId: ids[indice],
-    obrigatorio: item.obrigatorio === undefined ? true : Boolean(item.obrigatorio),
+    obrigatorio: item.obrigatorio === undefined ? true : booleanoValido(item.obrigatorio, 'obrigatorio'),
     ordem: indice + 1,
   }));
 }

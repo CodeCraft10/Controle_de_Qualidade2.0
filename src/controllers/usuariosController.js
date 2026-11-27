@@ -2,7 +2,7 @@ const bcrypt = require('bcryptjs');
 const { executar } = require('../config/database');
 const AppError = require('../utils/AppError');
 const {
-  textoObrigatorio, idValido, valorPermitido, emailValido, senhaValida,
+  textoObrigatorio, idValido, valorPermitido, emailValido, senhaValida, booleanoValido,
 } = require('../utils/validacao');
 
 const PERFIS = ['ADMIN', 'GESTOR', 'INSPETOR'];
@@ -48,7 +48,7 @@ async function atualizar(req, res) {
   const nome = req.body.nome === undefined ? atual.rows[0].nome : textoObrigatorio(req.body.nome, 'nome', 120);
   const email = req.body.email === undefined ? atual.rows[0].email : emailValido(req.body.email);
   const perfil = req.body.perfil === undefined ? atual.rows[0].perfil : valorPermitido(req.body.perfil, PERFIS, 'perfil');
-  const ativo = req.body.ativo === undefined ? atual.rows[0].ativo : Boolean(req.body.ativo);
+  const ativo = req.body.ativo === undefined ? atual.rows[0].ativo : booleanoValido(req.body.ativo, 'ativo');
   const senhaHash = req.body.senha === undefined ? atual.rows[0].senha_hash : await bcrypt.hash(senhaValida(req.body.senha), 12);
 
   const resultado = await executar(

@@ -3,11 +3,14 @@ const jwt = require('jsonwebtoken');
 const { executar } = require('../config/database');
 const { env } = require('../config/env');
 const AppError = require('../utils/AppError');
-const { emailValido, textoObrigatorio } = require('../utils/validacao');
+const { emailValido } = require('../utils/validacao');
 
 async function login(req, res) {
   const email = emailValido(req.body.email);
-  const senha = textoObrigatorio(req.body.senha, 'senha', 72);
+  const senha = req.body.senha;
+  if (typeof senha !== 'string' || !senha || senha.length > 72) {
+    throw new AppError('E-mail ou senha inválidos.', 401);
+  }
   const resultado = await executar(
     'SELECT id, nome, email, senha_hash, perfil, ativo FROM usuarios WHERE email = $1',
     [email],

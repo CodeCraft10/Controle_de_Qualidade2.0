@@ -43,4 +43,11 @@ function senhaValida(valor) {
   return valor;
 }
 
-module.exports = { textoObrigatorio, textoOpcional, idValido, valorPermitido, emailValido, senhaValida };
+function booleanoValido(valor, campo) {
+  if (typeof valor !== 'boolean') throw new AppError(`O campo ${campo} deve ser verdadeiro ou falso.`);
+  return valor;
+}
+
+module.exports = {
+  textoObrigatorio, textoOpcional, idValido, valorPermitido, emailValido, senhaValida, booleanoValido,
+};

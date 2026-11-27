@@ -56,9 +56,11 @@ async function enviar(req, res) {
 
 async function baixar(req, res) {
   const id = idValido(req.params.evidenciaId, 'evidencia_id');
+  const naoConformidadeId = idValido(req.params.id, 'nao_conformidade_id');
   const resultado = await executar(
     `SELECT e.*, nc.inspecao_id FROM evidencias e
-     JOIN nao_conformidades nc ON nc.id = e.nao_conformidade_id WHERE e.id = $1`, [id],
+     JOIN nao_conformidades nc ON nc.id = e.nao_conformidade_id
+     WHERE e.id = $1 AND e.nao_conformidade_id = $2`, [id, naoConformidadeId],
   );
   if (!resultado.rowCount) throw new AppError('Evidência não encontrada.', 404);
   await obterInspecao(resultado.rows[0].inspecao_id, req.usuario);
