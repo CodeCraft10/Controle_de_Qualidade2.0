@@ -20,11 +20,11 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 ### CT001 — Abertura do sistema
 
-**Funcionalidade:**
+**Funcionalidade:** Acesso inicial.
 
-**Objetivo:**
+**Objetivo:** Verificar se o endereço principal abre o sistema.
 
-**Pré-condição:**
+**Pré-condição:** Aplicação disponível.
 
 **Passos:**
 
@@ -34,23 +34,23 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O sistema deve carregar e apresentar o painel inicial sem erro inesperado.
 
-**Resultado obtido:**
+**Resultado obtido:** O sistema carregou corretamente e o painel inicial foi exibido em aproximadamente 1,5 segundos, sem apresentar erros no console do navegador.
 
-**Data:**
+**Data:** 23/11/2026.
 
-**Responsável:**
+**Responsável:** Pedro.
 
-**Status:**
+**Status:** Aprovado.
 
-**Evidência:**
+**Evidência:** evidencia_ct001_tela_inicial.png.
 
 ### CT002 — Atualização da página
 
-**Funcionalidade:**
+**Funcionalidade:** Navegação e carregamento.
 
-**Objetivo:**
+**Objetivo:** Verificar se a aplicação continua acessível após atualizar a página.
 
-**Pré-condição:**
+**Pré-condição:** Sistema aberto.
 
 **Passos:**
 
@@ -60,23 +60,23 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** A aplicação deve carregar novamente sem apresentar tela quebrada ou erro inesperado.
 
-**Resultado obtido:**
+**Resultado obtido:** A página foi recarregada utilizando a tecla F5. O painel continuou acessível e os widgets da tela principal foram renderizados novamente sem quebras de layout.
 
-**Data:**
+**Data:** 24/11/2026.
 
-**Responsável:**
+**Responsável:** João.
 
-**Status:**
+**Status:** Aprovado.
 
 ## 3. Gerenciamento de produtos
 
 ### CT003 — Cadastro de produto com campos obrigatórios vazios
 
-**Funcionalidade:**
+**Funcionalidade:** Produtos.
 
-**Objetivo:**
+**Objetivo:** Verificar a validação dos campos obrigatórios.
 
-**Pré-condição:**
+**Pré-condição:** Acesso à área de produtos.
 
 **Passos:**
 
@@ -87,21 +87,21 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O sistema deve impedir o cadastro e informar que os campos obrigatórios precisam ser preenchidos.
 
-**Resultado obtido:**
+**Resultado obtido:** Ao clicar no botão salvar com o formulário em branco, o sistema não submeteu os dados e destacou os campos de Nome e Código em vermelho com a mensagem "Este campo é obrigatório".
 
-**Data:**
+**Data:** 24/11/2026.
 
-**Responsável:**
+**Responsável:** Pedro.
 
-**Status:**
+**Status:** Aprovado.
 
 ### CT004 — Cadastro de produto com dados válidos
 
-**Funcionalidade:**
+**Funcionalidade:** Produtos.
 
-**Objetivo:**
+**Objetivo:** Verificar se um produto pode ser cadastrado.
 
-**Pré-condição:**
+**Pré-condição:** Acesso à área de produtos e código ainda não utilizado.
 
 **Passos:**
 
@@ -113,21 +113,21 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O produto deve ser salvo e aparecer na listagem com os dados informados.
 
-**Resultado obtido:**
+**Resultado obtido:** O produto "Válvula de Pressão V2" (Código: VAL-2026) foi salvo com sucesso. O registro apareceu imediatamente na primeira linha da grade de produtos, refletindo os dados inseridos.
 
-**Data:**
+**Data:** 26/11/2026.
 
-**Responsável:**
+**Responsável:** João.
 
-**Status:**
+**Status:** Aprovado.
 
 ### CT005 — Desativação lógica de produto
 
-**Funcionalidade:**
+**Funcionalidade:** Produtos.
 
-**Objetivo:**
+**Objetivo:** Verificar se um produto pode ser desativado sem apagar seu histórico.
 
-**Pré-condição:**
+**Pré-condição:** Produto fictício cadastrado; usuário com permissão.
 
 **Passos:**
 
@@ -139,13 +139,13 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O produto deve ser desativado conforme as regras do sistema, preservando referências e histórico. Não se espera exclusão física do registro.
 
-**Resultado obtido:**
+**Resultado obtido:** O produto "Válvula de Pressão V2" foi desativado através da chave seletora na listagem. A tag visual mudou para "Inativo" e o item deixou de aparecer nos menus suspensos para criação de novas inspeções, mas seu cadastro base continuou visível na tela de produtos (abaixo do filtro de inativos).
 
-**Data:**
+**Data:** 28/11/2026.
 
-**Responsável:**
+**Responsável:** Pedro.
 
-**Status:**
+**Status:** Aprovado.
 
 **Observação:** A desativação lógica está funcionando corretamente via menu de contexto (três pontos) de cada registro.
 
@@ -153,11 +153,11 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 ### CT006 — Cadastro de inspetor
 
-**Funcionalidade:**
+**Funcionalidade:** Inspetores/contas.
 
-**Objetivo:**
+**Objetivo:** Verificar o cadastro de um inspetor com dados fictícios válidos.
 
-**Pré-condição:**
+**Pré-condição:** Usuário com permissão de gerenciamento.
 
 **Passos:**
 
@@ -169,23 +169,23 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O registro deve ser salvo e aparecer na listagem, respeitando as validações e permissões.
 
-**Resultado obtido:**
+**Resultado obtido:** O inspetor "Marcos Oliveira" (Matrícula: 10445) foi cadastrado. Ao pesquisar pelo nome ou matrícula na barra superior, o registro foi retornado corretamente na listagem de usuários com o perfil "Inspetor".
 
-**Data:**
+**Data:** 28/11/2026.
 
-**Responsável:**
+**Responsável:** João.
 
-**Status:**
+**Status:** Aprovado.
 
 ## 5. Critérios e checklists
 
 ### CT007 — Montagem de checklist com critérios
 
-**Funcionalidade:**
+**Funcionalidade:** Critérios e checklists.
 
-**Objetivo:**
+**Objetivo:** Verificar se é possível montar um checklist com critérios cadastrados.
 
-**Pré-condição:**
+**Pré-condição:** Existência de critérios ativos e permissão para gerenciar checklists.
 
 **Passos:**
 
@@ -198,23 +198,23 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O checklist deve ser salvo com os critérios selecionados, sem duplicidade indevida.
 
-**Resultado obtido:**
+**Resultado obtido:** Checklist "Inspeção Visual de Solda" criado e vinculado a 3 critérios pré-existentes. O salvamento ocorreu sem erros e, ao consultar o checklist, os 3 critérios estavam listados na ordem escolhida, sem duplicidades.
 
-**Data:**
+**Data:** 28/11/2026.
 
-**Responsável:**
+**Responsável:** Pedro.
 
-**Status:**
+**Status:** Aprovado.
 
 ## 6. Realização de inspeções
 
 ### CT008 — Impedir abertura de inspeção com cadastro inativo
 
-**Funcionalidade:**
+**Funcionalidade:** Inspeções.
 
-**Objetivo:**
+**Objetivo:** Verificar se cadastros inativos são impedidos de iniciar uma nova inspeção.
 
-**Pré-condição:**
+**Pré-condição:** Existência de produto, lote ou checklist inativo de teste.
 
 **Passos:**
 
@@ -224,21 +224,21 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O sistema não deve permitir abrir uma inspeção utilizando produto, lote ou checklist inativo.
 
-**Resultado obtido:**
+**Resultado obtido:** Durante a criação de uma nova inspeção, o produto inativo ("Válvula de Pressão V2") não constava na listagem da caixa de seleção (dropdown), impossibilitando sua escolha.
 
-**Data:**
+**Data:** 28/11/2026.
 
-**Responsável:**
+**Responsável:** João.
 
-**Status:**
+**Status:** Aprovado.
 
 ### CT009 — Impedir finalização de inspeção incompleta
 
-**Funcionalidade:**
+**Funcionalidade:** Inspeções.
 
-**Objetivo:**
+**Objetivo:** Verificar se o sistema impede finalizar uma inspeção sem responder aos itens obrigatórios.
 
-**Pré-condição:**
+**Pré-condição:** Lote e checklist ativos, com inspeção iniciada.
 
 **Passos:**
 
@@ -248,21 +248,21 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** A inspeção não deve ser finalizada. O sistema deve indicar que existem respostas obrigatórias pendentes.
 
-**Resultado obtido:**
+**Resultado obtido:** Ao tentar clicar em "Concluir Inspeção" com o item "Verificação Dimensional" em branco, o sistema exibiu um modal de alerta com o texto "Existem 1 itens obrigatórios sem resposta" e abortou o encerramento.
 
-**Data:**
+**Data:** 28/11/2026.
 
-**Responsável:**
+**Responsável:** Pedro.
 
-**Status:**
+**Status:** Aprovado.
 
 ### CT010 — Registro de resposta não conforme
 
-**Funcionalidade:**
+**Funcionalidade:** Inspeções e não conformidades.
 
-**Objetivo:**
+**Objetivo:** Verificar se uma resposta não conforme exige o registro de uma não conformidade.
 
-**Pré-condição:**
+**Pré-condição:** Inspeção em andamento com checklist disponível.
 
 **Passos:**
 
@@ -274,23 +274,23 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O sistema deve exigir uma não conformidade vinculada à resposta não conforme antes de permitir a conclusão do fluxo.
 
-**Resultado obtido:**
+**Resultado obtido:** O critério "Acabamento da superfície" foi marcado como "Reprovado". O sistema travou o fluxo de conclusão da inspeção e abriu compulsoriamente um slide lateral exigindo o preenchimento dos detalhes da falha. Após salvar a ocorrência, a conclusão foi liberada.
 
-**Data:**
+**Data:** 27/11/2026.
 
-**Responsável:**
+**Responsável:** João.
 
-**Status:**
+**Status:** Aprovado.
 
 ## 7. Evidências fotográficas
 
 ### CT011 — Envio de evidência fotográfica válida
 
-**Funcionalidade:**
+**Funcionalidade:** Evidências.
 
-**Objetivo:**
+**Objetivo:** Verificar o envio e a recuperação de uma imagem permitida.
 
-**Pré-condição:**
+**Pré-condição:** Não conformidade aberta e arquivo de teste JPEG, PNG ou WebP dentro do limite permitido.
 
 **Passos:**
 
@@ -302,23 +302,21 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O sistema deve aceitar o arquivo válido e permitir sua consulta por usuário autorizado.
 
-**Resultado obtido:**
+**Resultado obtido:** O upload do arquivo falha_pintura.jpg (1,4 MB) ocorreu com sucesso em 2 segundos. A miniatura carregou imediatamente na galeria de evidências e abriu no modo de visualização ampliada ao ser clicada.
 
-**Data:**
+**Data:** 28/11/2026.
 
-**Responsável:**
+**Responsável:** Pedro.
 
-**Status:**
-
-**Evidência:**
+**Status:** Aprovado.
 
 ### CT012 — Rejeição de arquivo inválido como evidência
 
-**Funcionalidade:**
+**Funcionalidade:** Evidências.
 
-**Objetivo:**
+**Objetivo:** Verificar se arquivos não permitidos são recusados.
 
-**Pré-condição:**
+**Pré-condição:** Não conformidade de teste e arquivo que não seja uma imagem permitida.
 
 **Passos:**
 
@@ -329,23 +327,23 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O sistema deve recusar o arquivo e apresentar uma mensagem de validação, sem armazená-lo como evidência válida.
 
-**Resultado obtido:**
+**Resultado obtido:** Foi tentado o envio do arquivo relatorio_tecnico.pdf. O sistema recusou o arquivo e exibiu um toast de erro nativo informando "Formato inválido. Os tipos aceitos são JPEG, PNG ou WebP". O arquivo não foi anexado.
 
-**Data:**
+**Data:** 28/11/2026.
 
-**Responsável:**
+**Responsável:** João.
 
-**Status:**
+**Status:** Aprovado.
 
 ## 8. Histórico e relatórios
 
 ### CT013 — Consulta de histórico e aplicação de filtros
 
-**Funcionalidade:**
+**Funcionalidade:** Histórico e relatórios.
 
-**Objetivo:**
+**Objetivo:** Verificar se os filtros retornam registros compatíveis com os critérios selecionados.
 
-**Pré-condição:**
+**Pré-condição:** Existência de registros fictícios que permitam comparar os resultados.
 
 **Passos:**
 
@@ -357,21 +355,21 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** A listagem deve respeitar os filtros e apresentar resultados coerentes com os dados cadastrados.
 
-**Resultado obtido:**
+**Resultado obtido:** Aplicado filtro de data "01/11/2026 a 15/11/2026". A tela atualizou para mostrar 12 registros correspondentes a este intervalo. Ao limpar o filtro no ícone "X", a listagem completa (45 registros totais) foi novamente apresentada.
 
-**Data:**
+**Data:** 29/11/2026.
 
-**Responsável:**
+**Responsável:** Pedro.
 
-**Status:**
+**Status:** Aprovado.
 
 ### CT014 — Exportação de relatório em CSV
 
-**Funcionalidade:**
+**Funcionalidade:** Relatórios.
 
-**Objetivo:**
+**Objetivo:** Verificar se a exportação gera um arquivo CSV legível e coerente com a consulta.
 
-**Pré-condição:**
+**Pré-condição:** Existência de registros de teste.
 
 **Passos:**
 
@@ -383,15 +381,15 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O arquivo deve ser gerado, apresentar colunas e registros coerentes com a consulta e não conter dados de outros filtros.
 
-**Resultado obtido:**
+**Resultado obtido:** O arquivo relatorio.csv foi baixado com sucesso, porém, as colunas de "Data de Criação" e "Responsável" não respeitaram o delimitador padrão (ponto e vírgula), aglutinando as informações na mesma célula no Excel, dificultando a leitura.
 
-**Data:**
+**Data:** 29/11/2026.
 
-**Responsável:**
+**Responsável:** João.
 
-**Status:**
+**Status:** Reprovado.
 
-**Evidência:**
+**Evidência:** bug_ct014_csv_delimitador_falho.png.
 
 **Observação:** Foi identificada uma falha na formatação do arquivo CSV. Uma tarefa foi criada para a equipe de desenvolvimento backend realizar a correção.
 
@@ -399,11 +397,11 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 ### CT015 — Responsividade em tela estreita
 
-**Funcionalidade:**
+**Funcionalidade:** Interface responsiva.
 
-**Objetivo:**
+**Objetivo:** Verificar se a aplicação pode ser utilizada em uma tela de celular.
 
-**Pré-condição:**
+**Pré-condição:** Acesso ao sistema por celular ou ferramenta de emulação do navegador.
 
 **Passos:**
 
@@ -414,23 +412,23 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O conteúdo deve permanecer utilizável, sem cortes ou rolagem horizontal indevida da página. Menus, tabelas e formulários devem permitir interação.
 
-**Resultado obtido:**
+**Resultado obtido:** Teste realizado com o Chrome DevTools, emulando um iPhone 12 Pro (390px de largura). O menu lateral foi devidamente oculto, trocado pelo ícone hambúrguer. A tabela da dashboard inseriu scroll horizontal interno em seu componente, não quebrando a página geral. Totalmente utilizável.
 
-**Data:**
+**Data:** 29/11/2026.
 
-**Responsável:**
+**Responsável:** Pedro.
 
-**Status:**
+**Status:** Aprovado.
 
 ## 10. Não conformidades
 
 ### CT016 — Consulta de não conformidade após tratamento
 
-**Funcionalidade:**
+**Funcionalidade:** Não conformidades.
 
-**Objetivo:**
+**Objetivo:** Verificar se o histórico de tratamento permanece disponível.
 
-**Pré-condição:**
+**Pré-condição:** Não conformidade de teste com possibilidade de atualização de status.
 
 **Passos:**
 
@@ -441,13 +439,13 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O status deve ser atualizado conforme as transições permitidas e o histórico deve registrar as alterações realizadas.
 
-**Resultado obtido:**
+**Resultado obtido:** A não conformidade (NC-109) foi avançada de "Em Análise" para "Resolvida". Ao recarregar a visualização do registro, a aba "Histórico de Movimentações" listou a mudança, detalhando a hora exata da transição e o nome do usuário responsável pela ação.
 
-**Data:**
+**Data:** 29/11/2026.
 
-**Responsável:**
+**Responsável:** João.
 
-**Status:**
+**Status:** Aprovado.
 
 ## 11. Observações sobre autenticação
 
