@@ -1,0 +1,90 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #26364a;
+  background: #f2f5f9;
+  --marinho: #142d4e;
+  --azul: #2563eb;
+  --borda: #dce3ed;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { color: var(--marinho); overflow-wrap: anywhere; }
+h1 { margin-bottom: 8px; font-size: clamp(1.5rem, 3vw, 2rem); }
+h2 { font-size: 1.25rem; }
+p { line-height: 1.55; overflow-wrap: anywhere; }
+a { color: #174fbf; }
+button, input, select, textarea { font: inherit; }
+button, .botao {
+  display: inline-block;
+  border: 1px solid var(--azul);
+  border-radius: 6px;
+  padding: 10px 16px;
+  background: var(--azul);
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+}
+button:disabled { opacity: .55; cursor: default; }
+.secundario { background: white; color: var(--marinho); border-color: var(--borda); }
+:focus-visible { outline: 3px solid #5286ed; outline-offset: 3px; }
+main:focus { outline: none; }
+label { display: grid; gap: 6px; font-weight: 600; font-size: .9rem; min-width: 0; }
+input, select, textarea {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #b8c5d5;
+  border-radius: 6px;
+  background: white;
+  color: inherit;
+  font-weight: 400;
+}
+input[type="checkbox"] { width: auto; }
+textarea { min-height: 80px; resize: vertical; }
+[hidden] { display: none !important; }
+.entrada { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; background: white; }
+.entrada-marca { display: grid; align-content: center; padding: clamp(24px, 7vw, 100px); color: white; background: var(--marinho); }
+.entrada-marca h1 { margin-top: 40px; color: white; }
+.entrada-marca p { max-width: 360px; color: #d4dfef; }
+.entrada-form { display: grid; place-items: center; padding: 32px; }
+.entrada-form form { width: min(100%, 380px); }
+.entrada-form label { margin-bottom: 16px; }
+.marca { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700; color: white; }
+.marca > b { display: grid; place-items: center; width: 27px; height: 30px; padding-bottom: 3px; color: white; background: var(--azul); clip-path: polygon(50% 0, 100% 18%, 94% 70%, 50% 100%, 6% 70%, 0 18%); }
+.marca small { width: 100%; font-weight: 400; color: #d4dfef; }
+.estrutura { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
+aside { padding: 24px 16px; background: var(--marinho); color: white; }
+nav { margin-top: 28px; }
+nav p { color: #bfd0e8; margin: 20px 0 6px; font-size: .8rem; font-weight: 600; }
+nav a { display: block; color: white; text-decoration: none; padding: 9px 10px; border-radius: 5px; }
+nav a:hover, nav a[aria-current] { background: #2155b6; }
+.barra { display: flex; align-items: center; gap: 12px; justify-content: flex-end; padding: 12px 24px; background: white; border-bottom: 1px solid var(--borda); }
+.barra span { overflow-wrap: anywhere; }
+.barra small { color: #506077; margin-left: 8px; }
+.menu-botao { display: none; margin-right: auto; }
+#conteudo { width: min(100%, 1280px); margin: auto; padding: 24px; }
+.pagina-titulo { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 18px; }
+.pagina-titulo p { margin-bottom: 0; color: #506077; }
+.card { background: white; border: 1px solid var(--borda); border-radius: 9px; padding: 18px; margin-bottom: 16px; min-width: 0; }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 14px; }
+.acoes { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+.tabela { overflow: auto; }
+table { border-collapse: collapse; width: 100%; text-align: left; }
+th, td { border-bottom: 1px solid var(--borda); padding: 11px 12px; overflow-wrap: anywhere; }
+th { font-size: .82rem; background: #f5f7fb; color: var(--marinho); }
+td { font-size: .9rem; }
+.selo { display: inline-block; border-radius: 6px; background: #e7efff; color: #1f498d; padding: 4px 7px; white-space: nowrap; }
+.vazio, [role="status"] { color: #506077; margin: 10px 0; }
+.erro { color: #9f1634; }
+@media (max-width: 720px) {
+  .estrutura, .entrada { display: block; }
+  .entrada-marca h1 { margin-top: 20px; }
+  aside { display: none; }
+  aside.aberto { display: block; }
+  .menu-botao { display: inline-block; }
+  .barra, #conteudo { padding: 14px; }
+  .pagina-titulo { flex-direction: column; }
+}
