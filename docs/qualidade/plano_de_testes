@@ -1,1 +1,66 @@
+# Plano de Testes
 
+## Sistema Inteligente de Controle de Qualidade
+
+### Histórico de alterações
+
+| Versão | Descrição | Responsável |
+|---|---|---|
+|  |  |  |
+
+## 1. Objetivo
+
+## 2. Visão geral do sistema
+
+### Tecnologias identificadas na documentação do projeto
+
+- Frontend:
+- Backend:
+- Banco de dados:
+- Persistência alternativa:
+- Versionamento:
+
+## 3. Escopo dos testes
+
+### 3.1 Funcionalidades incluídas
+
+### 3.2 Itens com limitação na versão avaliada
+
+### 3.3 Fora do escopo desta rodada
+
+## 4. Estratégia de testes
+
+Tipos de teste:
+- **Funcional:**
+- **Validação:**
+- **Integração:**
+- **Regressão:**
+- **Usabilidade:**
+- **Responsividade:**
+
+## 5. Ambiente de testes
+
+| Item | Ambiente utilizado |
+|---|---|
+| URL |  |
+| Sistema operacional |  |
+| Navegador |  |
+| Resolução desktop |  |
+| Resolução mobile/emulação |  |
+| Persistência |  |
+
+## 6. Critérios de entrada
+
+## 7. Critérios de aprovação
+
+## 8. Critérios de encerramento
+
+## 9. Registro de evidências
+
+## 10. Responsabilidades
+
+- **Testes, documentação e gestão da qualidade:**
+- **Desenvolvedores:**
+- **Equipe:**
+
+## 11. Situação do plano
