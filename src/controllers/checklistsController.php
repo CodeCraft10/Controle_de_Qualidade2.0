@@ -25,7 +25,17 @@ final class ChecklistsController
 
     private static function conferirCriterios(array $itens): void
     {
-        $marcadores = implode(', ', array_map(static fn (int $i): string => '    private static function carregar($id)
+        $marcadores = implode(', ', array_map(static fn (int $i): string => chr(36) . ($i + 1), array_keys($itens)));
+        $resultado = executar(
+            "SELECT id FROM criterios WHERE ativo = TRUE AND id IN ({$marcadores})",
+            array_column($itens, 'criterioId'),
+        );
+        if (count($resultado) !== count($itens)) {
+            throw new AppError('Um ou mais critérios não existem ou estão inativos.', 404);
+        }
+    }
+
+    private static function carregar(int $id): array
     {
         $checklist = executar('SELECT * FROM checklists WHERE id = $1', [$id]);
         if (!$checklist) {
