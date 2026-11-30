@@ -4,6 +4,7 @@ import '@fontsource/inter/latin-700.css';
 import './style.css';
 import { cadastro } from './cadastros.js';
 import { listaInspecoes } from './inspecoes.js';
+import { ocorrencias } from './ocorrencias.js';
 import { entrar, sair, usuario, gestor } from './api.js';
 import { escapar, mensagem, enviar } from './ui.js';
 
@@ -18,6 +19,7 @@ const cadastros = ['produtos', 'lotes', 'criterios', 'checklists', 'inspetores']
 const rotas = Object.fromEntries(cadastros.map((recurso) => [recurso, cadastro(recurso)]));
 rotas.inspecoes = listaInspecoes();
 rotas.historico = listaInspecoes(true);
+rotas['nao-conformidades'] = ocorrencias;
 let navegacao;
 let avisoLogin = '';
 
@@ -77,7 +79,7 @@ async function renderizar() {
     login(signal);
     return;
   }
-  const [pagina, id, sobra] = location.hash.replace(/^#\/?/, '').split('/');
+  const [pagina, id, extra, ...sobras] = location.hash.replace(/^#\/?/, '').split('/');
   if (!pagina || pagina === 'login') return ir(gestor() ? '#/painel' : '#/inspecoes');
   const conteudo = estrutura(pagina);
   conteudo.focus();
@@ -87,10 +89,15 @@ async function renderizar() {
     if (['painel', 'relatorios', 'inspetores'].includes(pagina) && !gestor()) {
       throw new Error('Seu perfil não tem acesso a esta página.');
     }
-    if (!Object.hasOwn(paginas, pagina) || sobra !== undefined || (id && !/^[1-9]\d*$/.test(id) && !(id === 'novo' && cadastros.includes(pagina)))) {
+    const numerico = (valor) => /^[1-9]\d*$/.test(valor);
+    const novaOcorrencia = pagina === 'nao-conformidades' && id === 'nova' && numerico(extra);
+    const novoCadastro = cadastros.includes(pagina) && id === 'novo';
+    const temDetalhe = [...cadastros, 'inspecoes', 'nao-conformidades'].includes(pagina);
+    if (!Object.hasOwn(paginas, pagina) || sobras.length ||
+        (!novaOcorrencia && (extra !== undefined || (id !== undefined && !(novoCadastro || (temDetalhe && numerico(id))))))) {
       throw new Error('Página não encontrada.');
     }
-    if (rotas[pagina]) await rotas[pagina](conteudo, id, signal);
+    if (rotas[pagina]) await rotas[pagina](conteudo, id, signal, extra);
     else conteudo.innerHTML = '<p>Página em desenvolvimento.</p>';
   } catch (erro) {
     if (signal.aborted) return;
