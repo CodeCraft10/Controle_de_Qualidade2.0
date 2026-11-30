@@ -3,6 +3,7 @@ import '@fontsource/inter/latin-600.css';
 import '@fontsource/inter/latin-700.css';
 import './style.css';
 import { cadastro } from './cadastros.js';
+import { listaInspecoes } from './inspecoes.js';
 import { entrar, sair, usuario, gestor } from './api.js';
 import { escapar, mensagem, enviar } from './ui.js';
 
@@ -15,6 +16,8 @@ const paginas = {
 };
 const cadastros = ['produtos', 'lotes', 'criterios', 'checklists', 'inspetores'];
 const rotas = Object.fromEntries(cadastros.map((recurso) => [recurso, cadastro(recurso)]));
+rotas.inspecoes = listaInspecoes();
+rotas.historico = listaInspecoes(true);
 let navegacao;
 let avisoLogin = '';
 
