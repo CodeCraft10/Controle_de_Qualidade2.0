@@ -88,3 +88,10 @@ td { font-size: .9rem; }
   .barra, #conteudo { padding: 14px; }
   .pagina-titulo { flex-direction: column; }
 }
+fieldset { min-width: 0; margin: 16px 0; padding: 12px; border: 1px solid var(--borda); border-radius: 6px; }
+legend { font-weight: 600; }
+.item-checklist { align-items: end; padding: 8px 0; }
+.check { display: flex; align-items: center; gap: 7px; }
+dt { font-size: .85rem; color: #506077; }
+dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+label + .tabela, [data-lista] { margin-top: 12px; }

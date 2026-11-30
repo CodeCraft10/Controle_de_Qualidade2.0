@@ -2,6 +2,7 @@ import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-600.css';
 import '@fontsource/inter/latin-700.css';
 import './style.css';
+import { cadastro } from './cadastros.js';
 import { entrar, sair, usuario, gestor } from './api.js';
 import { escapar, mensagem, enviar } from './ui.js';
 
@@ -12,7 +13,8 @@ const paginas = {
   produtos: 'Produtos', lotes: 'Lotes', criterios: 'Critérios', checklists: 'Checklists',
   inspetores: 'Inspetores', historico: 'Histórico', relatorios: 'Relatórios',
 };
-const rotas = {};
+const cadastros = ['produtos', 'lotes', 'criterios', 'checklists', 'inspetores'];
+const rotas = Object.fromEntries(cadastros.map((recurso) => [recurso, cadastro(recurso)]));
 let navegacao;
 let avisoLogin = '';
 
@@ -82,7 +84,7 @@ async function renderizar() {
     if (['painel', 'relatorios', 'inspetores'].includes(pagina) && !gestor()) {
       throw new Error('Seu perfil não tem acesso a esta página.');
     }
-    if (!Object.hasOwn(paginas, pagina) || sobra !== undefined || (id && !/^[1-9]\d*$/.test(id))) {
+    if (!Object.hasOwn(paginas, pagina) || sobra !== undefined || (id && !/^[1-9]\d*$/.test(id) && !(id === 'novo' && cadastros.includes(pagina)))) {
       throw new Error('Página não encontrada.');
     }
     if (rotas[pagina]) await rotas[pagina](conteudo, id, signal);
