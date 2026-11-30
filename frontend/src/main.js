@@ -5,6 +5,7 @@ import './style.css';
 import { cadastro } from './cadastros.js';
 import { listaInspecoes } from './inspecoes.js';
 import { ocorrencias } from './ocorrencias.js';
+import { relatorio } from './relatorios.js';
 import { entrar, sair, usuario, gestor } from './api.js';
 import { escapar, mensagem, enviar } from './ui.js';
 
@@ -20,6 +21,8 @@ const rotas = Object.fromEntries(cadastros.map((recurso) => [recurso, cadastro(r
 rotas.inspecoes = listaInspecoes();
 rotas.historico = listaInspecoes(true);
 rotas['nao-conformidades'] = ocorrencias;
+rotas.painel = relatorio(true);
+rotas.relatorios = relatorio(false);
 let navegacao;
 let avisoLogin = '';
 
@@ -97,8 +100,7 @@ async function renderizar() {
         (!novaOcorrencia && (extra !== undefined || (id !== undefined && !(novoCadastro || (temDetalhe && numerico(id))))))) {
       throw new Error('Página não encontrada.');
     }
-    if (rotas[pagina]) await rotas[pagina](conteudo, id, signal, extra);
-    else conteudo.innerHTML = '<p>Página em desenvolvimento.</p>';
+    await rotas[pagina](conteudo, id, signal, extra);
   } catch (erro) {
     if (signal.aborted) return;
     conteudo.innerHTML = '<section class="card"><h1>Não foi possível abrir a página</h1><p role="status"></p><button>Tentar novamente</button></section>';
