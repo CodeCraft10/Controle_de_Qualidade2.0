@@ -1,1 +1,65 @@
+# Relatório de Homologação
 
+## Sistema Inteligente de Controle de Qualidade
+
+## 1. Identificação
+
+* **Projeto:**
+* **Responsável pelos testes:**
+* **Execução dos testes:**
+* **Data da execução:**
+* **URL:**
+* **Navegador e versão:**
+* **Sistema operacional:**
+* **Ambiente de persistência:**
+
+## 2. Objetivo
+
+## 3. Resumo da execução
+
+| Resultado | Quantidade |
+|---|---:|
+| Aprovados | |
+| Reprovados | |
+| Bloqueados | |
+| Não aplicáveis | |
+| Pendentes | |
+| **Total de casos** | |
+
+**Percentual de aprovação:**
+
+## 4. Casos executados
+
+| Caso | Funcionalidade | Resultado | Observação/evidência |
+|---|---|---|---|
+| | | | |
+
+## 5. Bugs encontrados
+
+### BUG001 — Ação de desativação não localizada
+
+* **Descrição:**
+* **Gravidade:**
+* **Status:**
+
+### BUG002 — Falha na exportação de relatório CSV
+
+* **Descrição:**
+* **Gravidade:**
+* **Status:**
+* **Evidência:**
+
+## 6. Limitações e pontos não avaliados
+
+* **Autenticação:**
+* **Testes de desempenho:**
+* **Segurança:**
+* **Acessibilidade:**
+* **Inteligência artificial:**
+* **Desativação lógica:**
+
+## 7. Conclusão
+
+**Resultado da homologação:**
+
+## 8. Responsável
