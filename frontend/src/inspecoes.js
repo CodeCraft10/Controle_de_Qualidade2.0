@@ -58,9 +58,9 @@ export function listaInspecoes(historico = false) {
         const lista = await api(filtro('/inspecoes', { ...filtros, pagina, limite: 15 }), { signal });
         if (atual !== vez) return;
         const paginas = Math.max(1, Math.ceil(lista.total / lista.limite));
-        resultados.innerHTML = tabela(['Lote', 'Produto', 'Inspetor', 'Início', 'Situação', ''],
-          lista.dados.map((item) => [e(item.lote_codigo), e(item.produto_nome), e(item.inspetor_nome),
-            e(data(item.iniciada_em)), selo(item.status), `<a href="#/inspecoes/${e(item.id)}">Abrir</a>`])) + `
+        resultados.innerHTML = tabela(['Lote', 'Produto', 'Inspetor', 'Início', 'Situação'],
+          lista.dados.map((item) => [`<a href="#/inspecoes/${e(item.id)}">${e(item.lote_codigo)}</a>`,
+            e(item.produto_nome), e(item.inspetor_nome), e(data(item.iniciada_em)), selo(item.status)])) + `
           <div class="acoes"><button class="secundario" data-anterior ${pagina === 1 ? 'disabled' : ''}>Anterior</button>
           <span>Página ${pagina} de ${paginas} · ${e(lista.total)} registro(s)</span>
           <button class="secundario" data-proxima ${pagina >= paginas ? 'disabled' : ''}>Próxima</button></div>`;

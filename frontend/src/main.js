@@ -25,6 +25,15 @@ rotas.painel = relatorio(true);
 rotas.relatorios = relatorio(false);
 let navegacao;
 let avisoLogin = '';
+let rotaAtual;
+
+function respostasPendentes() {
+  return app.querySelector('[data-respostas] [data-alterado], [data-respostas] [data-enviando], [data-finalizar][data-enviando]');
+}
+
+function confirmarSaida() {
+  return !respostasPendentes() || confirm('Há respostas sendo editadas ou salvas. Deseja sair da inspeção?');
+}
 
 function ir(hash) {
   if (location.hash === hash) renderizar();
@@ -63,7 +72,9 @@ function estrutura(pagina) {
     <span>${escapar(usuario().nome)} <small>${escapar(usuario().perfil)}</small></span>
     <button type="button" class="secundario" id="sair">Sair</button></header>
     <main id="conteudo" tabindex="-1"></main></div></div>`;
-  app.querySelector('#sair').onclick = () => sair();
+  app.querySelector('#sair').onclick = () => {
+    if (confirmarSaida()) sair();
+  };
   const botao = app.querySelector('.menu-botao');
   botao.onclick = () => {
     const aberto = app.querySelector('#menu').classList.toggle('aberto');
@@ -74,6 +85,10 @@ function estrutura(pagina) {
 }
 
 async function renderizar() {
+  if (usuario() && rotaAtual && rotaAtual !== location.hash && !confirmarSaida()) {
+    history.replaceState(null, '', rotaAtual);
+    return;
+  }
   navegacao?.abort();
   navegacao = new AbortController();
   const { signal } = navegacao;
@@ -85,6 +100,7 @@ async function renderizar() {
   const [pagina, id, extra, ...sobras] = location.hash.replace(/^#\/?/, '').split('/');
   if (!pagina || pagina === 'login') return ir(gestor() ? '#/painel' : '#/inspecoes');
   const conteudo = estrutura(pagina);
+  rotaAtual = location.hash;
   conteudo.focus();
   window.scrollTo(0, 0);
   conteudo.innerHTML = '<p role="status">Carregando…</p>';
@@ -110,6 +126,11 @@ async function renderizar() {
 }
 
 window.addEventListener('hashchange', renderizar);
+window.addEventListener('beforeunload', (evento) => {
+  if (!respostasPendentes()) return;
+  evento.preventDefault();
+  evento.returnValue = '';
+});
 window.addEventListener('gp4:sair', (evento) => {
   avisoLogin = evento.detail;
   ir('#/login');
