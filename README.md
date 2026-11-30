@@ -1,35 +1,36 @@
 # Controle de Qualidade — Backend
 
-API REST do Sistema Inteligente de Controle de Qualidade. O backend usa Node.js, Express e PostgreSQL e mantém regras de autenticação, cadastros, inspeções, não conformidades, evidências e relatórios.
+API REST do Sistema Inteligente de Controle de Qualidade, implementada em PHP com PostgreSQL.
 
 ## Instalação e execução
 
-Requisitos: Node.js 20 ou superior e PostgreSQL 14 ou superior.
+Use PHP 8.1 ou superior com as extensões `pdo_pgsql` e `mbstring` habilitadas, além de PostgreSQL 14 ou superior. Crie um banco PostgreSQL vazio para uma instalação nova. No Windows com XAMPP, use `C:\xampp\php\php.exe` se o comando `php` estiver fora do PATH e habilite `extension=pdo_pgsql` no `php.ini` indicado por `php --ini`.
+
+Copie `.env.example` para `.env` e configure os valores antes de executar os comandos.
+
+- `DATABASE_URL` recebe a conexão no formato `postgresql://usuario:senha@host:porta/banco`.
+- `JWT_SECRET` recebe uma chave aleatória com pelo menos 32 caracteres.
+- `ADMIN_EMAIL` e `ADMIN_PASSWORD` são usados pelo seed.
+- `UPLOAD_DIR` e `MAX_FILE_SIZE` definem a pasta e o limite em bytes das evidências.
 
 ```bash
-npm install
-copy .env.example .env
-npm run migrate
-npm run seed
-npm run dev
+php scripts/migrate.php
+php scripts/seed.php
+php scripts/serve.php
 ```
 
-Antes das migrações, edite o `.env`:
-
-- `DATABASE_URL`: conexão no formato `postgresql://usuario:senha@host:porta/banco`;
-- `JWT_SECRET`: chave aleatória com pelo menos 32 caracteres;
-- `ADMIN_EMAIL` e `ADMIN_PASSWORD`: credenciais usadas pelo seed;
-- `UPLOAD_DIR` e `MAX_FILE_SIZE`: pasta e limite, em bytes, das evidências.
-
-A API inicia por padrão em `http://localhost:3000`. Verifique com `GET /api/saude`.
+O servidor de desenvolvimento usa `http://127.0.0.1:3000` por padrão. Verifique com `GET /api/saude`. Para outro servidor web, use `public/` como raiz e encaminhe as rotas da API para `public/index.php`. Configure `upload_max_filesize` e `post_max_size` de acordo com `MAX_FILE_SIZE`, deixando espaço adicional para os campos do formulário.
 
 ## Testes
 
-```bash
-npm test
+Habilite a extensão PHP `curl`. Configure um banco separado, execute as migrações e o seed nesse banco e inicie a API com a mesma configuração. O teste cria registros e envia uma evidência.
+
+```powershell
+$env:TEST_API_URL = 'http://127.0.0.1:3000'
+php test/fluxo-api.php
 ```
 
-Os testes usam PostgreSQL em memória e não alteram o banco de desenvolvimento. Eles cobrem login, autorização, produtos, lotes, checklist, inspeção, respostas, finalização incompleta e repetida, não conformidade e validação de evidências.
+O fluxo cobre login, autorização, cadastros, inspeção, finalização, não conformidades, evidências e relatórios.
 
 ## Regras principais
 
