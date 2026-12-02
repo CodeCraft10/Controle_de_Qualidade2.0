@@ -109,3 +109,25 @@ function dataTela(?string $valor): string
     }
     return (new DateTimeImmutable($valor))->setTimezone(new DateTimeZone('America/Sao_Paulo'))->format('d/m/Y H:i');
 }
+
+function validarPeriodo(array $filtros): void
+{
+    foreach (['de', 'ate'] as $chave) {
+        if (!isset($filtros[$chave])) {
+            continue;
+        }
+        $data = DateTimeImmutable::createFromFormat('!Y-m-d', $filtros[$chave]);
+        if (!$data || $data->format('Y-m-d') !== $filtros[$chave]) {
+            throw new RuntimeException('Informe uma data válida.', 400);
+        }
+    }
+    if (isset($filtros['de'], $filtros['ate']) && $filtros['de'] > $filtros['ate']) {
+        throw new RuntimeException('A data inicial deve ser anterior ou igual à data final.', 400);
+    }
+}
+
+function camposPeriodo(array $filtros): void
+{
+    campo('de', 'Data inicial', $filtros['de'] ?? '', 'date');
+    campo('ate', 'Data final', $filtros['ate'] ?? '', 'date');
+}
