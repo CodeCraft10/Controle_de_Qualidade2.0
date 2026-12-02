@@ -7,8 +7,8 @@ require_once __DIR__ . "/controllers/ocorrenciasController.php";
 require_once __DIR__ . "/controllers/relatoriosController.php";
 
 $rotas = [];
-foreach (['produtos' => 'Produtos', 'lotes' => 'Lotes', 'criterios' => 'Critérios', 'checklists' => 'Checklists', 'inspetores' => 'Inspetores'] as $pagina => $titulo) {
-    $rotas[$pagina] = [$titulo, fn ($post) => cadastro($pagina, $titulo, $post), $pagina === 'inspetores'];
+foreach (['produtos' => 'Produtos', 'lotes' => 'Lotes', 'criterios' => 'Critérios', 'checklists' => 'Checklists', 'inspetores' => 'Inspetores'] as $recurso => $nome) {
+    $rotas[$recurso] = [$nome, fn ($post) => cadastro($recurso, $nome, $post), $recurso === 'inspetores'];
 }
 $rotas["inspecoes"] = ["Inspeções", "inspecoes", false];
 $rotas["historico"] = ["Histórico", fn ($post) => inspecoes($post, true), false];

@@ -62,7 +62,7 @@ try {
     if (!($falha instanceof RuntimeException)) {
         error_log((string) $falha);
     }
-    if (isset($_SESSION['usuario']) && $post && $status !== 403) {
+    if (isset($acao) && isset($_SESSION['usuario']) && $post && $status !== 403) {
         try {
             $acao(false);
         } catch (Throwable) {
