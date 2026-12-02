@@ -125,3 +125,6 @@ label + .tabela, [data-lista] { margin-top: 12px; }
   .menu summary { display: list-item; margin-top: 12px; cursor: pointer; }
   .estrutura nav { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 0; }
 }
+
+.tabela th { white-space: nowrap; }
+.tabela td:first-child a { display: inline-block; min-width: 72px; }
