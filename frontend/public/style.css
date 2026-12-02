@@ -112,3 +112,12 @@ label + .tabela, [data-lista] { margin-top: 12px; }
   .grafico li { grid-template-columns: auto minmax(0, 1fr); }
   .grafico li span:last-child { grid-column: 2; }
 }
+
+.menu summary { display: none; }
+@media (max-width: 720px) {
+  .estrutura { display: block; }
+  .estrutura aside { display: block; }
+  .estrutura .area { display: block; }
+  .menu summary { display: list-item; margin-top: 12px; cursor: pointer; }
+  .estrutura nav { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 0; }
+}
