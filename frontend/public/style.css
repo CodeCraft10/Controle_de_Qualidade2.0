@@ -1,3 +1,7 @@
+@font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/inter-latin-700-normal.woff2") format("woff2"); }
+
 :root {
   font-family: Inter, system-ui, sans-serif;
   color: #26364a;
@@ -112,3 +116,15 @@ label + .tabela, [data-lista] { margin-top: 12px; }
   .grafico li { grid-template-columns: auto minmax(0, 1fr); }
   .grafico li span:last-child { grid-column: 2; }
 }
+
+.menu summary { display: none; }
+@media (max-width: 720px) {
+  .estrutura { display: block; }
+  .estrutura aside { display: block; }
+  .estrutura .area { display: block; }
+  .menu summary { display: list-item; margin-top: 12px; cursor: pointer; }
+  .estrutura nav { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 0; }
+}
+
+.tabela th { white-space: nowrap; }
+.tabela td:first-child a { display: inline-block; min-width: 72px; }

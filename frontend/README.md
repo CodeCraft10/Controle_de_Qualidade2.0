@@ -1,38 +1,31 @@
-# Frontend GP4
+# Frontend GP4 em PHP
 
-Interface em HTML, CSS e JavaScript com Vite. O frontend usa a API PHP e o PostgreSQL descritos em [docs/API.md](../docs/API.md).
+O PHP renderiza as páginas e envia os formulários para a API existente. A organização acompanha o backend: `public/index.php` recebe as requisições, `src/rotas.php` aponta para os controladores e `src/views/` guarda os templates HTML.
 
 ## Como rodar
 
-1. Na raiz do repositório, configure o `.env` do backend com um PostgreSQL e as credenciais de desenvolvimento. Execute os comandos abaixo.
-2. Em outro terminal, entre em `frontend/`, instale as dependências e inicie o Vite.
-3. Abra http://127.0.0.1:5173 e entre com a conta criada pelo seed da API.
+Use PHP 8.1+ com `curl`, `pdo_pgsql` e `mbstring`, além de PostgreSQL para a API. Na raiz, configure o `.env` do backend com os valores do seu banco e crie a conta inicial com o seed.
 
 ```sh
-# Na raiz
 php scripts/migrate.php
 php scripts/seed.php
 php scripts/serve.php
 ```
 
+Em outro terminal, na mesma raiz, rode:
+
 ```sh
-# Em outro terminal, dentro de frontend/
-npm ci
-npm run dev
+php -d upload_max_filesize=5M -d post_max_size=6M -S 127.0.0.1:5173 -t frontend/public
 ```
 
-Use PHP 8.1+ com `pdo_pgsql` e `mbstring`, PostgreSQL 14+ e Node.js 22.12+ (ou Node 20.19 na linha 20). O Vite direciona `/api` a `http://127.0.0.1:3000` por padrão. Se a API rodar em outra porta, copie o `.env.example` desta pasta para `.env.local` e ajuste `API_PROXY_TARGET`. Se o navegador precisar chamar uma origem diferente, configure `VITE_API_BASE_URL` com a URL completa da API, incluindo `/api`.
+Abra http://127.0.0.1:5173. O frontend usa `http://127.0.0.1:3000/api` por padrão. Caso a API esteja em outro endereço, defina `GP4_API_URL` no ambiente do processo do frontend. Ajuste os limites de upload de ambos os servidores se mudar `MAX_FILE_SIZE` no backend.
 
-`npm run build` gera a pasta `dist/`. Para servir a interface em produção, publique essa pasta como arquivos estáticos e encaminhe `/api` ao PHP, ou defina a URL pública da API antes do build. Variáveis `VITE_*` são públicas no navegador.
+Em produção, a raiz pública é `frontend/public`. Use HTTPS e habilite sessões PHP. O navegador recebe o cookie de sessão. O token da API fica no servidor e é descartado da sessão ao sair ou quando a API o rejeita.
 
-## Uso
+## Fluxo
 
-- **ADMIN** cria contas de inspetor e administra cadastros, inspeções, ocorrências e relatórios.
-- **GESTOR** administra cadastros, atribui inspeções a inspetores, acompanha ocorrências e acessa relatórios. Pode consultar inspetores.
-- **INSPETOR** acessa as próprias inspeções e ocorrências e consulta os catálogos. A API verifica todas as permissões.
+O administrador cadastra produtos, lotes, inspetores, critérios e checklists. O gestor pode manter os cadastros de qualidade e consultar inspetores. O inspetor acessa as próprias inspeções e ocorrências. As permissões são verificadas pela API.
 
-A sessão fica na memória da aba. Ao recarregar, faça login novamente. Na abertura por gestor, selecione um inspetor ativo. Em inspeções, o resultado de um critério numérico com limites é calculado pela API. Salve as respostas obrigatórias, revise e finalize. A finalização marca o lote como inspecionado. Para registrar uma ocorrência, abra a inspeção e use **Registrar não conformidade**.
+Cada resposta é salva individualmente por um formulário. Salve o item antes de preencher o próximo, pois o envio recarrega a página. Para concluir, confira as respostas salvas e confirme a finalização. O lote passa a inspecionado. O CSV contém os registros do período aplicado ao relatório.
 
-O CSV usa os registros do relatório filtrado. A interface gera o arquivo em UTF-8 e protege valores de texto que poderiam ser interpretados como fórmulas.
-
-[Rotas e validação](docs/VALIDACAO.md)
+Consulte [rotas e validação](docs/VALIDACAO.md).
