@@ -3,6 +3,15 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/env.php';
 
+function schemaBanco(): string
+{
+    $schema = ambiente('DATABASE_SCHEMA', 'public');
+    if (!preg_match('/\A[a-z_][a-z0-9_]{0,62}\z/', $schema)) {
+        throw new RuntimeException('DATABASE_SCHEMA inválido.');
+    }
+    return $schema;
+}
+
 function banco(): PDO
 {
     static $pdo;
@@ -21,11 +30,18 @@ function banco(): PDO
         if (in_array($opcoes['sslmode'] ?? null, ['disable', 'allow', 'prefer', 'require', 'verify-ca', 'verify-full'], true)) {
             $dsn .= ';sslmode=' . $opcoes['sslmode'];
         }
-        $pdo = new PDO($dsn, rawurldecode($url['user'] ?? ''), rawurldecode($url['pass'] ?? ''), [
+        $schema = schemaBanco();
+        $conexao = new PDO($dsn, rawurldecode($url['user'] ?? ''), rawurldecode($url['pass'] ?? ''), [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_OBJ,
         ]);
-        $pdo->exec("SET TIME ZONE 'UTC'");
+        $conexao->exec("SET TIME ZONE 'UTC'");
+        $conexao->exec('SET search_path TO "' . $schema . '"');
+        $atual = $conexao->query('SELECT current_schema()')->fetchColumn();
+        if ($atual !== $schema) {
+            throw new RuntimeException('Schema configurado inexistente ou inacessível.');
+        }
+        $pdo = $conexao;
     }
     return $pdo;
 }

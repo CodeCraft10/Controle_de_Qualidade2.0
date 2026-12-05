@@ -4,6 +4,15 @@ declare(strict_types=1);
 require_once __DIR__ . '/../src/config/database.php';
 
 try {
+    $schema = schemaBanco();
+    $disponivel = executar(
+        "SELECT 1 FROM pg_catalog.pg_namespace
+         WHERE nspname = $1 AND pg_catalog.has_schema_privilege(oid, 'CREATE')",
+        [$schema],
+    );
+    if (!$disponivel) {
+        throw new RuntimeException('Schema indisponível para migrações: ' . $schema);
+    }
     banco()->exec(
         'CREATE TABLE IF NOT EXISTS migrations (
             nome VARCHAR(255) PRIMARY KEY,
