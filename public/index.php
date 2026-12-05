@@ -5,6 +5,7 @@ require_once __DIR__ . '/../src/http.php';
 require_once __DIR__ . '/../src/config/database.php';
 require_once __DIR__ . '/../src/utils/validacao.php';
 require_once __DIR__ . '/../src/auth.php';
+require_once __DIR__ . '/../src/services/storage.php';
 
 foreach (glob(__DIR__ . '/../src/controllers/*.php') as $arquivo) {
     require_once $arquivo;
