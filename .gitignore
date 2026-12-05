@@ -1,6 +1,10 @@
 .env
+.env.*
+!.env.example
 uploads/
 *.log
 .DS_Store
 node_modules/
 coverage/
+.vercel/
+.idea/
