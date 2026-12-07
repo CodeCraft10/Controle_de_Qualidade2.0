@@ -78,7 +78,7 @@ jobs:
           echo TB10
           docker exec gp4-teste php -r 'require "src/config/database.php"; $a=banco(); $b=banco(true); if($a===$b || $b->query("SHOW statement_timeout")->fetchColumn()!=="3s" || $a->query("SHOW statement_timeout")->fetchColumn()==="3s") exit(1); try {$b->query("SELECT pg_sleep(5)"); exit(2);} catch(PDOException $e){if($e->getCode()!=="57014") exit(3);}'
           echo TB07-parcial
-          iniciar "postgresql://postgres:senha-errada@pg-teste:5432/postgres" gp4_teste "$TOKEN"
+          iniciar "postgresql://gp4_app:senha-errada@pg-teste:5432/postgres" gp4_teste "$TOKEN"
           verificar 503 -H "Authorization: Bearer $TOKEN" "$rota"
           jq -e '. == {"status":"erro","banco":"indisponivel"}' /tmp/resposta
           echo TB03 TB08
@@ -113,21 +113,7 @@ jobs:
           iniciar "postgresql://gp4_app:$SENHA@tcp-teste:5432/postgres" gp4_teste "$TOKEN"
           verificar 401 "$rota"
           verificar 401 -H 'Authorization: Bearer incorreto' "$rota"
-          test "$(docker logs tcp-teste 2>&1 | grep -c '^conexao -e "$TOKEN" -e "$SENHA" -e 'senha-errada' -e 'postgresql://' /tmp/logs; then exit 1; fi
-          echo TB19
-          docker start pg-teste
-          for i in $(seq 1 60); do
-            if docker exec pg-teste pg_isready -h 127.0.0.1 -U postgres; then break; fi
-            sleep 1
-          done
-          test "$(docker exec pg-teste psql -At -U postgres -c 'SELECT array_agg(id ORDER BY id) FROM gp4_teste.prova')" = '{1,2}'
-          echo TB09
-      - name: Remover recursos temporários
-        if: always()
-        run: |
-          docker rm -f gp4-teste pg-teste tcp-teste || true
-          docker network rm gp4-rede || true
- || true)" = 0
+          test "$(docker logs tcp-teste 2>&1 | grep -c '^conexao$' || true)" = 0
           echo TB18
           inicio=$(date +%s)
           verificar 503 -H "Authorization: Bearer $TOKEN" "$rota"
@@ -150,5 +136,5 @@ jobs:
       - name: Remover recursos temporários
         if: always()
         run: |
-          docker rm -f gp4-teste pg-teste || true
+          docker rm -f gp4-teste pg-teste tcp-teste || true
           docker network rm gp4-rede || true
