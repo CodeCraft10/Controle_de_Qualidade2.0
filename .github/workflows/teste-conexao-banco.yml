@@ -1,0 +1,113 @@
+name: Teste da conexão com o banco
+on:
+  push:
+    branches: [teste/conexao-banco]
+permissions:
+  contents: read
+concurrency:
+  group: teste-conexao-banco
+  cancel-in-progress: true
+jobs:
+  testar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TOKEN: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      SENHA: senha-ficticia-teste-123
+      URL: postgresql://postgres:senha-ficticia-teste-123@pg-teste:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Construir e validar PHP
+        run: |
+          docker build -t gp4-teste .
+          docker run --rm --entrypoint php gp4-teste -l src/config/database.php
+          docker run --rm --entrypoint php gp4-teste -l public/index.php
+      - name: Preparar PostgreSQL
+        run: |
+          docker network create gp4-rede
+          docker run -d --name pg-teste --network gp4-rede -e POSTGRES_PASSWORD="$SENHA" postgres:17 -c log_connections=on
+          for i in $(seq 1 60); do
+            if docker exec pg-teste pg_isready -h 127.0.0.1 -U postgres; then break; fi
+            sleep 1
+          done
+          docker exec pg-teste psql -v ON_ERROR_STOP=1 -U postgres -c "CREATE SCHEMA gp4_teste; CREATE TABLE gp4_teste.prova(id int PRIMARY KEY); INSERT INTO gp4_teste.prova VALUES (1),(2);"
+      - name: Testes HTTP e integridade
+        run: |
+          iniciar() {
+            docker rm -f gp4-teste >/dev/null 2>&1 || true
+            docker run -d --name gp4-teste --network gp4-rede --memory 512m --memory-swap 512m --cpus 0.1 -p 127.0.0.1:10000:10000 -e PORT=10000 -e DATABASE_URL="$1" -e DATABASE_SCHEMA="$2" -e HEALTH_CHECK_TOKEN="$3" gp4-teste
+            for i in $(seq 1 60); do
+              if curl -fsS --max-time 2 http://127.0.0.1:10000/api/saude >/dev/null; then return 0; fi
+              sleep 1
+            done
+            return 1
+          }
+          verificar() {
+            local esperado="$1"; shift
+            local codigo
+            codigo=$(curl -sS --max-time 30 -D /tmp/cabecalhos -o /tmp/resposta -w '%{http_code}' "$@")
+            test "$codigo" = "$esperado"
+          }
+          rota=http://127.0.0.1:10000/api/saude/banco
+          iniciar "$URL" gp4_teste "$TOKEN"
+          verificar 200 http://127.0.0.1:10000/api/saude
+          jq -e '. == {"status":"ok"}' /tmp/resposta
+          echo TB01
+          verificar 200 -H "Authorization: Bearer $TOKEN" "$rota"
+          jq -e '. == {"status":"ok","banco":"disponivel"}' /tmp/resposta
+          echo TB02 TB15
+          grep -qi '^Cache-Control: no-store' /tmp/cabecalhos
+          echo TB20
+          verificar 401 "$rota"
+          echo TB13
+          verificar 401 -H 'Authorization: Bearer incorreto' "$rota"
+          echo TB14
+          verificar 401 "$rota?token=$TOKEN"
+          echo TB17
+          verificar 405 -X POST "$rota"
+          echo TB12
+          python3 -c 'import socket,os; s=socket.create_connection(("127.0.0.1",10000),10); s.settimeout(20); s.sendall(("HEAD /api/saude/banco HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer "+os.environ["TOKEN"]+"\r\nConnection: close\r\n\r\n").encode()); b=b""; exec("while True:\n d=s.recv(4096)\n if not d: break\n b+=d"); h,body=b.split(b"\r\n\r\n",1); assert b" 200 " in h.splitlines()[0] and not body'
+          echo TB11
+          docker inspect --format '{{.State.Running}}' gp4-teste | grep -x true
+          echo TB10
+          docker exec gp4-teste php -r 'require "src/config/database.php"; $a=banco(); $b=banco(true); if($a===$b || $b->query("SHOW statement_timeout")->fetchColumn()!=="3s" || $a->query("SHOW statement_timeout")->fetchColumn()==="3s") exit(1); try {$b->query("SELECT pg_sleep(5)"); exit(2);} catch(PDOException $e){if($e->getCode()!=="57014") exit(3);}'
+          echo TB07-parcial
+          iniciar "postgresql://postgres:senha-errada@pg-teste:5432/postgres" gp4_teste "$TOKEN"
+          verificar 503 -H "Authorization: Bearer $TOKEN" "$rota"
+          jq -e '. == {"status":"erro","banco":"indisponivel"}' /tmp/resposta
+          echo TB03 TB08
+          docker logs gp4-teste > /tmp/logs 2>&1
+          iniciar "" gp4_teste "$TOKEN"
+          verificar 503 -H "Authorization: Bearer $TOKEN" "$rota"
+          echo TB05
+          docker logs gp4-teste >> /tmp/logs 2>&1
+          iniciar "$URL" inexistente "$TOKEN"
+          verificar 503 -H "Authorization: Bearer $TOKEN" "$rota"
+          echo TB06
+          docker logs gp4-teste >> /tmp/logs 2>&1
+          iniciar "$URL" gp4_teste ""
+          verificar 404 "$rota"
+          echo TB16
+          iniciar "$URL" gp4_teste "$TOKEN"
+          docker stop pg-teste
+          verificar 503 -H "Authorization: Bearer $TOKEN" "$rota"
+          echo TB04
+          verificar 401 "$rota"
+          echo TB18-parcial
+          docker logs gp4-teste >> /tmp/logs 2>&1
+          if grep -F -e "$TOKEN" -e "$SENHA" -e 'senha-errada' -e 'postgresql://' /tmp/logs; then exit 1; fi
+          echo TB19
+          docker start pg-teste
+          for i in $(seq 1 60); do
+            if docker exec pg-teste pg_isready -h 127.0.0.1 -U postgres; then break; fi
+            sleep 1
+          done
+          test "$(docker exec pg-teste psql -At -U postgres -c 'SELECT array_agg(id ORDER BY id) FROM gp4_teste.prova')" = '{1,2}'
+          echo TB09
+      - name: Remover recursos temporários
+        if: always()
+        run: |
+          docker rm -f gp4-teste pg-teste || true
+          docker network rm gp4-rede || true
