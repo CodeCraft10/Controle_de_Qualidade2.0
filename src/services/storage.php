@@ -124,8 +124,10 @@ function storageVerificarResposta(
 
     if (
         $download
-        && $status === 404
-        && ($codigo === 'NoSuchKey' || $codigo === null)
+        && (
+            ($status === 404 && ($codigo === 'NoSuchKey' || $codigo === null))
+            || ($status === 400 && $codigo === 'NoSuchKey')
+        )
     ) {
         throw new AppError('Arquivo da evidência não encontrado.', 404);
     }
