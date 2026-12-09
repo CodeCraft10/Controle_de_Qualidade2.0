@@ -111,4 +111,4 @@ Repetir verificações após correções ou alterações para confirmar que o pr
 
 | Versão | Descrição | Responsável | Data | 
 | ----- | ----- | ----- | ----- | 
-| 1.0 | Criação do checklist de regressão. | Felipe | 09/12/2026 | 
+| 2.0 | Criação do checklist de regressão. | Felipe | 09/12/2026 | 
