@@ -92,4 +92,4 @@ Um bug só deve ser marcado como resolvido depois que a correção for verificad
 
 | Versão | Descrição | Responsável | Data | 
 | ----- | ----- | ----- | ----- | 
-| 1.0 | Criação do histórico de execução. | Felipe | 04/12/2026 | 
+| 2.0 | Criação do histórico de execução. | Felipe | 04/12/2026 | 
