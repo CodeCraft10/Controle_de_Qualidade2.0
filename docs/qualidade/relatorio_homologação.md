@@ -8,7 +8,7 @@
 - **Responsável pelos testes:** Felipe — Testes, documentação e gestão da qualidade.
 - **Execução dos testes:** Pedro e João.
 - **Data da execução:** 23/11/2026.
-- **URL:** https://codecraft.devlook.xyz/
+- **URL:** https://controle-qualidade-v2.onrender.com/
 - **Navegador e versão:** Google Chrome 131.0.6778.86.
 - **Sistema operacional:** Windows 11 Pro.
 - **Ambiente de persistência:** MySQL 8.4.
@@ -59,49 +59,69 @@ A tabela apresenta os casos executados durante a homologação, seus respectivos
 
 Durante a homologação, foram identificados dois registros de problemas que precisam de acompanhamento pela equipe de desenvolvimento.
 
-### BUG001 — Ação de desativação não localizada
+### BUG005 — Ação de desativação não localizada
 
-- **Descrição:** Ação de desativação não localizada nas áreas de Inspetores, Critérios e Checklists; aguardando confirmação da equipe.
+- **Descrição:** ação de desativação não localizada nas áreas de Inspetores, Critérios e Checklists.
 - **Gravidade:** A definir.
 - **Status:** Em análise.
+- **Observação:** a disponibilidade da ação deve ser confirmada com a equipe, considerando permissões e regras de desativação lógica.
 
-### BUG002 — Falha na exportação de relatório CSV
+### BUG006 — Falha na exportação de relatório CSV
 
-- **Descrição:** A exportação de relatório em CSV (CT014) não respeita o delimitador padrão (ponto e vírgula) entre as colunas "Data de Criação" e "Responsável", aglutinando os dados na mesma célula.
+- **Descrição:** a exportação de relatório em CSV (CT014) não separou corretamente as colunas "Data de Criação" e "Responsável", agrupando as informações na mesma célula.
 - **Gravidade:** Média.
-- **Status:** Aberto.
-- **Evidência:** bug_ct014_csv_delimitador_falho.png.
+- **Status:** Reprovado na homologação inicial; reteste posterior registrado como aprovado no checklist de regressão.
+- **Evidência inicial:** `bug_ct014_csv_delimitador_falho.png`.
 
 ## 6. Limitações e pontos não avaliados
 
 Durante esta rodada de homologação, algumas funcionalidades e verificações não foram contempladas.
 
-- **Autenticação:** A versão publicada descrita no README abre diretamente no painel e não apresenta tela de login. Por isso, testes de autenticação, logout e permissões pela interface não foram incluídos nesta rodada.
-- **Testes de desempenho:** Testes de carga e estresse não fizeram parte do escopo.
-- **Segurança:** Não foi realizada uma auditoria completa de segurança.
-- **Acessibilidade:** Não foi realizada avaliação formal com leitores de tela.
-- **Inteligência artificial:** Os recursos de inteligência artificial previstos para etapas futuras não foram avaliados.
-- **Desativação lógica:** Embora a desativação lógica tenha sido validada em Produtos (CT005), a disponibilidade da ação nas demais áreas (Inspetores, Critérios e Checklists) segue pendente de confirmação com o time de desenvolvimento (BUG001).
+- **Autenticação:** a versão publicada utilizada na homologação inicial abria diretamente no painel e não apresentava tela de login. Por isso, testes de autenticação, logout e permissões pela interface não foram incluídos nesta rodada.
+- **Testes de desempenho:** testes de carga e estresse não fizeram parte do escopo.
+- **Segurança:** não foi realizada uma auditoria completa de segurança.
+- **Acessibilidade:** não foi realizada avaliação formal com leitores de tela.
+- **Integrações futuras:** recursos ainda não implementados não foram avaliados.
+- **Desativação lógica:** validada em Produtos (CT005), mas a disponibilidade da ação nas demais áreas segue pendente de confirmação (BUG005).
 
-## 7. Conclusão
+## 7. Retestes e atualizações posteriores
 
-**Resultado da homologação: Aprovado com ressalvas e correções pendentes.**
+O checklist de regressão registra uma execução em 08/12/2026, na versão `v1.0.0-rc2`, commit `b7e4d10`.
 
-Dos 16 casos de teste executados, 15 foram aprovados, representando um percentual de aprovação de 93,75%.
+Nessa rodada, foram registrados:
 
-Os resultados demonstram que os principais fluxos de cadastro, montagem de checklists, execução de inspeções, registro de não conformidades, envio de evidências e responsividade atendem aos requisitos esperados.
+- Aprovação do REG014, relacionado à verificação de filtros e datas.
+- Aprovação do REG015, relacionado ao CT014 e à exportação CSV.
+- 16 verificações aprovadas e nenhuma reprovação no checklist.
+
+A aprovação posterior do CSV deve ser vinculada à evidência específica da correção e ao commit correspondente antes do encerramento definitivo do BUG006.
+
+O resultado inicial do CT014 permanece registrado como reprovado nesta homologação. O reteste posterior não deve apagar esse histórico.
+
+## 8. Conclusão
+
+**Resultado da homologação inicial: Aprovado com ressalvas e correções pendentes.**
+
+Dos 16 casos de teste executados, 15 foram aprovados, representando um percentual de aprovação inicial de 93,75%.
+
+Os resultados demonstram que os principais fluxos de cadastro, montagem de checklists, execução de inspeções, registro de não conformidades, envio de evidências e responsividade atenderam aos resultados esperados nos cenários documentados.
 
 Entretanto, foram identificados pontos que precisam de acompanhamento:
 
-1. **BUG002:** Correção da falha de formatação e delimitador na exportação CSV identificada no CT014.
-2. **BUG001:** Alinhamento com a equipe de desenvolvimento sobre a disponibilidade da ação de desativação nas áreas de Inspetores, Critérios e Checklists.
+1. **BUG006:** falha na formatação e separação de colunas na exportação CSV, reprovada inicialmente no CT014. O reteste posterior foi registrado como aprovado, mas a evidência e a versão da correção precisam ser vinculadas ao bug.
+2. **BUG005:** confirmação da disponibilidade da ação de desativação lógica nas áreas de Inspetores, Critérios e Checklists.
 
-A liberação definitiva para entrega está condicionada à correção do BUG002 e ao alinhamento com a equipe de desenvolvimento sobre o BUG001.
+A liberação definitiva para entrega deve considerar a confirmação dessas pendências e a avaliação da equipe responsável.
 
-Após a realização dos ajustes, deverá ser executada uma nova rodada de testes, com foco nos itens identificados, para verificar se os problemas foram solucionados.
-
-## 8. Responsável
+## 9. Responsável
 
 **Felipe — Testes, documentação e gestão da qualidade.**
 
 Responsável pelo acompanhamento dos testes, organização dos resultados, documentação dos problemas identificados e gestão da qualidade do projeto.
+
+## 10. Histórico de alterações
+
+| Versão | Descrição | Responsável | Data |
+|---|---|---|---|
+| 1.0 | Registro da homologação inicial. | Felipe | 30/11/2026 |
+| 2.0 | Padronização dos IDs de bugs, separação dos retestes e revisão do período de execução. | Felipe | 10/12/2026 |
