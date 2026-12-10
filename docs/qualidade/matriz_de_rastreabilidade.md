@@ -1,6 +1,13 @@
 # Matriz de Rastreabilidade
 ## Sistema Inteligente de Controle de Qualidade
 
+## 1. Objetivo
+
+A matriz relaciona os requisitos e funcionalidades do sistema aos respectivos casos de teste. Seu objetivo é facilitar a identificação das funcionalidades verificadas, das pendências e dos problemas encontrados durante as execuções.
+
+A situação de um requisito deve refletir os resultados reais dos testes associados. A existência de um caso de teste planejado não significa que o requisito já foi aprovado.
+
+## 2. Requisitos funcionais
 A matriz relaciona os requisitos funcionais aos casos de teste planejados.
 
 | ID | Requisito / funcionalidade | Caso(s) de teste | Situação |
@@ -21,7 +28,7 @@ A matriz relaciona os requisitos funcionais aos casos de teste planejados.
 | RNF01 | A interface deve se adaptar a telas estreitas | CT015 | Aprovado |
 | RF14 | O sistema deve registrar e apresentar o histórico de tratamento de não conformidades | CT016 | Aprovado |
 
-## Requisitos transversais
+## 3. Requisitos não funcionais e transversais
 
 | ID | Requisito | Como validar | Situação |
 |---|---|---|---|
@@ -31,7 +38,7 @@ A matriz relaciona os requisitos funcionais aos casos de teste planejados.
 | RNF05 | Evidências devem exigir autorização para consulta | Tentar consultar evidência com usuário autorizado e não autorizado em ambiente controlado | Aprovado |
 | RNF06 | A aplicação deve preservar o histórico de registros utilizados | Consultar inspeções após desativação de cadastros relacionados | Aprovado |
 
-## Legenda
+## 4. Legenda
 
 - **Pendente:** ainda não executado.
 - **Aprovado:** executado e resultado correspondeu ao esperado.
@@ -39,8 +46,18 @@ A matriz relaciona os requisitos funcionais aos casos de teste planejados.
 - **Bloqueado:** não foi possível executar por dependência ou indisponibilidade.
 - **Não aplicável:** requisito fora da versão avaliada, com justificativa registrada.
 
-## Observações
+## 5. Observações
 
-- A matriz contém cobertura planejada; não significa que os testes já foram executados.
-- Os requisitos devem ser ajustados se a equipe alterar o escopo ou as regras do sistema.
-- Bugs identificados devem ser relacionados ao caso de teste correspondente no `registro_de_bugs.md`.
+- A matriz deve ser atualizada sempre que novos casos forem criados ou requisitos forem modificados.
+- Os status devem corresponder aos resultados registrados em `casos_de_teste.md`, `historico_execucao_de_testes.md` e `relatorio_homologação.md`.
+- Um requisito não deve ser marcado como aprovado somente porque existe um caso de teste planejado.
+- Bugs identificados devem ser associados ao caso correspondente em `registro_de_bugs.md`.
+- Retestes aprovados devem ser indicados sem apagar o resultado da execução inicial.
+- Os casos históricos precisam ser conciliados antes de serem reutilizados na suíte atual.
+
+## 7. Histórico de alterações
+
+| Versão | Descrição | Responsável | Data |
+|---|---|---|---|
+| 1.0 | Criação da matriz de rastreabilidade. | Equipe | A confirmar |
+| 2.0 | Revisão dos status, referências de bugs e inclusão de cobertura adicional planejada. | Felipe | 10/12/2026 |
