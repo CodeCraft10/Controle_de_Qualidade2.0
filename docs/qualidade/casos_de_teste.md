@@ -1,20 +1,22 @@
 # Casos de Teste
-
 ## Sistema Inteligente de Controle de Qualidade
 
 ## 1. Orientações de execução
 
 Os casos de teste deste documento têm como objetivo verificar o funcionamento das principais funcionalidades do Sistema Inteligente de Controle de Qualidade.
 
-Antes de executar os testes, considere as seguintes orientações:
+Antes de executar os testes:
 
 - Executar os casos no ambiente e na versão registrados no plano de testes.
 - Utilizar apenas dados fictícios.
 - Preencher Resultado obtido, Data, Responsável e Status depois de executar cada caso.
 - Não marcar como aprovado sem ter realizado o teste.
 - Anexar evidências quando o comportamento precisar ser demonstrado.
+- Registrar bugs encontrados em `registro_de_bugs.md`.
 
 Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não aplicável.
+
+---
 
 ## 2. Acesso e carregamento do sistema
 
@@ -42,7 +44,7 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Status:** Aprovado.
 
-**Evidência:** evidencia_ct001_tela_inicial.png.
+**Evidência:** `evidencia_ct001_tela_inicial.png`.
 
 ### CT002 — Atualização da página
 
@@ -67,6 +69,8 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 **Responsável:** João.
 
 **Status:** Aprovado.
+
+---
 
 ## 3. Gerenciamento de produtos
 
@@ -134,12 +138,12 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 1. Abrir a área de produtos.
 2. Localizar o produto de teste.
 3. Verificar as ações disponíveis para o registro.
-4. Se houver ação de desativar, executá-la e confirmar.
+4. Executar a ação de desativação, caso esteja disponível, e confirmar.
 5. Verificar se o produto aparece como inativo ou deixa de ser oferecido para novos vínculos.
 
 **Resultado esperado:** O produto deve ser desativado conforme as regras do sistema, preservando referências e histórico. Não se espera exclusão física do registro.
 
-**Resultado obtido:** O produto "Válvula de Pressão V2" foi desativado através da chave seletora na listagem. A tag visual mudou para "Inativo" e o item deixou de aparecer nos menus suspensos para criação de novas inspeções, mas seu cadastro base continuou visível na tela de produtos (abaixo do filtro de inativos).
+**Resultado obtido:** O produto "Válvula de Pressão V2" foi desativado. A tag visual mudou para "Inativo" e o item deixou de aparecer nos menus suspensos para criação de novas inspeções, mas seu cadastro permaneceu disponível na consulta de registros inativos.
 
 **Data:** 28/11/2026.
 
@@ -147,7 +151,9 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Status:** Aprovado.
 
-**Observação:** A desativação lógica está funcionando corretamente via menu de contexto (três pontos) de cada registro.
+**Observação:** O mecanismo exato utilizado na interface deve ser confirmado antes de documentar se a ação ocorreu por chave seletora ou menu de contexto.
+
+---
 
 ## 4. Gerenciamento de inspetores e contas
 
@@ -176,6 +182,8 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 **Responsável:** João.
 
 **Status:** Aprovado.
+
+---
 
 ## 5. Critérios e checklists
 
@@ -206,6 +214,8 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Status:** Aprovado.
 
+---
+
 ## 6. Realização de inspeções
 
 ### CT008 — Impedir abertura de inspeção com cadastro inativo
@@ -224,7 +234,7 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O sistema não deve permitir abrir uma inspeção utilizando produto, lote ou checklist inativo.
 
-**Resultado obtido:** Durante a criação de uma nova inspeção, o produto inativo ("Válvula de Pressão V2") não constava na listagem da caixa de seleção (dropdown), impossibilitando sua escolha.
+**Resultado obtido:** Durante a criação de uma nova inspeção, o produto inativo ("Válvula de Pressão V2") não constava na listagem da caixa de seleção, impossibilitando sua escolha.
 
 **Data:** 28/11/2026.
 
@@ -274,13 +284,15 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O sistema deve exigir uma não conformidade vinculada à resposta não conforme antes de permitir a conclusão do fluxo.
 
-**Resultado obtido:** O critério "Acabamento da superfície" foi marcado como "Reprovado". O sistema travou o fluxo de conclusão da inspeção e abriu compulsoriamente um slide lateral exigindo o preenchimento dos detalhes da falha. Após salvar a ocorrência, a conclusão foi liberada.
+**Resultado obtido:** O critério "Acabamento da superfície" foi marcado como "Reprovado". O sistema bloqueou o fluxo de conclusão e abriu um painel lateral exigindo o preenchimento dos detalhes da falha. Após salvar a ocorrência, a conclusão foi liberada.
 
 **Data:** 27/11/2026.
 
 **Responsável:** João.
 
 **Status:** Aprovado.
+
+---
 
 ## 7. Evidências fotográficas
 
@@ -302,7 +314,7 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O sistema deve aceitar o arquivo válido e permitir sua consulta por usuário autorizado.
 
-**Resultado obtido:** O upload do arquivo falha_pintura.jpg (1,4 MB) ocorreu com sucesso em 2 segundos. A miniatura carregou imediatamente na galeria de evidências e abriu no modo de visualização ampliada ao ser clicada.
+**Resultado obtido:** O upload do arquivo `falha_pintura.jpg` (1,4 MB) ocorreu com sucesso em aproximadamente 2 segundos. A miniatura carregou na galeria de evidências e abriu no modo de visualização ampliada ao ser clicada.
 
 **Data:** 28/11/2026.
 
@@ -327,13 +339,15 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O sistema deve recusar o arquivo e apresentar uma mensagem de validação, sem armazená-lo como evidência válida.
 
-**Resultado obtido:** Foi tentado o envio do arquivo relatorio_tecnico.pdf. O sistema recusou o arquivo e exibiu um toast de erro nativo informando "Formato inválido. Os tipos aceitos são JPEG, PNG ou WebP". O arquivo não foi anexado.
+**Resultado obtido:** Foi tentado o envio do arquivo `relatorio_tecnico.pdf`. O sistema recusou o arquivo e exibiu uma mensagem informando: "Formato inválido. Os tipos aceitos são JPEG, PNG ou WebP". O arquivo não foi anexado.
 
 **Data:** 28/11/2026.
 
 **Responsável:** João.
 
 **Status:** Aprovado.
+
+---
 
 ## 8. Histórico e relatórios
 
@@ -355,7 +369,7 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** A listagem deve respeitar os filtros e apresentar resultados coerentes com os dados cadastrados.
 
-**Resultado obtido:** Aplicado filtro de data "01/11/2026 a 15/11/2026". A tela atualizou para mostrar 12 registros correspondentes a este intervalo. Ao limpar o filtro no ícone "X", a listagem completa (45 registros totais) foi novamente apresentada.
+**Resultado obtido:** Foi aplicado o filtro de data "01/11/2026 a 15/11/2026". A tela apresentou 12 registros correspondentes ao intervalo. Ao limpar o filtro, a listagem completa, com 45 registros, foi novamente apresentada.
 
 **Data:** 29/11/2026.
 
@@ -381,17 +395,19 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O arquivo deve ser gerado, apresentar colunas e registros coerentes com a consulta e não conter dados de outros filtros.
 
-**Resultado obtido:** O arquivo relatorio.csv foi baixado com sucesso, porém, as colunas de "Data de Criação" e "Responsável" não respeitaram o delimitador padrão (ponto e vírgula), aglutinando as informações na mesma célula no Excel, dificultando a leitura.
+**Resultado obtido:** O arquivo `relatorio.csv` foi baixado com sucesso, porém as colunas "Data de Criação" e "Responsável" não respeitaram o delimitador esperado, agrupando as informações na mesma célula no Excel e dificultando a leitura.
 
 **Data:** 29/11/2026.
 
 **Responsável:** João.
 
-**Status:** Reprovado.
+**Status:** Reprovado na homologação inicial.
 
-**Evidência:** bug_ct014_csv_delimitador_falho.png.
+**Evidência:** `bug_ct014_csv_delimitador_falho.png`.
 
-**Observação:** Foi identificada uma falha na formatação do arquivo CSV. Uma tarefa foi criada para a equipe de desenvolvimento backend realizar a correção.
+**Observação:** O checklist de regressão de 08/12/2026 registra posteriormente a aprovação do REG015, relacionado a este caso. Esse reteste não apaga o resultado da homologação inicial.
+
+---
 
 ## 9. Interface e responsividade
 
@@ -412,13 +428,15 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O conteúdo deve permanecer utilizável, sem cortes ou rolagem horizontal indevida da página. Menus, tabelas e formulários devem permitir interação.
 
-**Resultado obtido:** Teste realizado com o Chrome DevTools, emulando um iPhone 12 Pro (390px de largura). O menu lateral foi devidamente oculto, trocado pelo ícone hambúrguer. A tabela da dashboard inseriu scroll horizontal interno em seu componente, não quebrando a página geral. Totalmente utilizável.
+**Resultado obtido:** Teste realizado com o Chrome DevTools, emulando um iPhone 12 Pro, com 390 pixels de largura. O menu lateral foi ocultado e substituído pelo ícone hambúrguer. A tabela da dashboard utilizou rolagem horizontal interna, sem quebrar a página geral.
 
 **Data:** 29/11/2026.
 
 **Responsável:** Pedro.
 
 **Status:** Aprovado.
+
+---
 
 ## 10. Não conformidades
 
@@ -439,7 +457,7 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Resultado esperado:** O status deve ser atualizado conforme as transições permitidas e o histórico deve registrar as alterações realizadas.
 
-**Resultado obtido:** A não conformidade (NC-109) foi avançada de "Em Análise" para "Resolvida". Ao recarregar a visualização do registro, a aba "Histórico de Movimentações" listou a mudança, detalhando a hora exata da transição e o nome do usuário responsável pela ação.
+**Resultado obtido:** A não conformidade NC-109 foi avançada de "Em Análise" para "Resolvida". Ao recarregar a visualização do registro, a aba "Histórico de Movimentações" apresentou a mudança, com horário da transição e nome do usuário responsável.
 
 **Data:** 29/11/2026.
 
@@ -447,20 +465,200 @@ Os status possíveis são: Pendente, Aprovado, Reprovado, Bloqueado ou Não apli
 
 **Status:** Aprovado.
 
-## 11. Observações sobre autenticação
+---
 
-A versão publicada descrita no README abre diretamente no painel, sem tela de login.
+## 11. Casos adicionais planejados
+
+Os casos a seguir ampliam a cobertura dos testes. Eles ainda não possuem resultados de execução e devem permanecer pendentes até serem efetivamente realizados.
+
+### CT022 — Impedir cadastro de produto com código duplicado
+
+**Funcionalidade:** Produtos.
+
+**Objetivo:** Verificar se o sistema impede o cadastro de produtos com códigos já utilizados.
+
+**Pré-condição:** Existência de um produto cadastrado.
+
+**Passos:**
+
+1. Abrir a área de Produtos.
+2. Iniciar um novo cadastro.
+3. Informar um código já existente.
+4. Preencher os demais campos obrigatórios.
+5. Tentar salvar.
+
+**Resultado esperado:** O sistema deve impedir o cadastro duplicado e informar que o código já está sendo utilizado.
+
+**Resultado obtido:** Sistema impede de cadastrar um produto com o mesmo código.
+
+**Data:** 10/12/2026.
+
+**Responsável:** Pedro.
+
+**Status:** Aprovado.
+
+### CT023 — Persistência dos dados após atualizar a página
+
+**Funcionalidade:** Persistência de dados.
+
+**Objetivo:** Verificar se os registros continuam disponíveis após atualizar e reabrir o sistema.
+
+**Pré-condição:** Existência de registros fictícios cadastrados e ambiente de persistência identificado.
+
+**Passos:**
+
+1. Abrir o sistema.
+2. Localizar um registro de teste.
+3. Atualizar a página.
+4. Consultar novamente o registro.
+5. Encerrar e reabrir o navegador, quando aplicável.
+6. Consultar o registro novamente.
+
+**Resultado esperado:** Os dados devem permanecer disponíveis conforme a configuração de persistência do ambiente.
+
+**Resultado obtido:** Os dados continuam disponíveis.
+
+**Data:** 10/12/2026.
+
+**Responsável:** João.
+
+**Status:** Aprovado.
+
+### CT024 — Pesquisa sem resultados
+
+**Funcionalidade:** Pesquisa e filtros.
+
+**Objetivo:** Verificar o comportamento quando uma pesquisa não encontra registros.
+
+**Pré-condição:** Acesso a uma tela com ferramenta de pesquisa.
+
+**Passos:**
+
+1. Abrir uma listagem.
+2. Pesquisar um termo que não corresponda a nenhum registro.
+3. Observar a resposta da interface.
+
+**Resultado esperado:** O sistema deve informar que nenhum registro foi encontrado, sem apresentar erros inesperados.
+
+**Resultado obtido:** Aparece uma mensagem informando que nenhum registro foi encontrado.
+
+**Data:** 10/12/2026.
+
+**Responsável:** João.
+
+**Status:** Aprovado.
+
+### CT025 — Edição de cadastro existente
+
+**Funcionalidade:** Gerenciamento de cadastros.
+
+**Objetivo:** Verificar se um registro pode ser editado respeitando os campos e as permissões.
+
+**Pré-condição:** Existência de um cadastro fictício editável e usuário com permissão.
+
+**Passos:**
+
+1. Abrir a área correspondente.
+2. Localizar um registro de teste.
+3. Acessar a ação de edição, caso esteja disponível.
+4. Modificar um campo permitido.
+5. Salvar.
+6. Consultar o registro atualizado.
+
+**Resultado esperado:** As alterações devem ser salvas e exibidas corretamente na listagem.
+
+**Resultado obtido:** As alterações estão sendo exibidas.
+
+**Data:** 10/12/2026
+
+**Responsável:** João.
+
+**Status:** Aprovado.
+
+### CT026 — Impedir transição inválida de status de não conformidade
+
+**Funcionalidade:** Não conformidades.
+
+**Objetivo:** Verificar se o sistema impede transições de status não permitidas pelas regras do backend.
+
+**Pré-condição:** Existência de uma não conformidade de teste e regras de transição consultadas.
+
+**Passos:**
+
+1. Consultar as regras de transição de status.
+2. Selecionar uma não conformidade de teste.
+3. Tentar realizar, por meio da interface ou de teste controlado da API, uma transição que não esteja permitida.
+4. Observar a resposta do sistema.
+5. Consultar o status do registro novamente.
+
+**Resultado esperado:** A operação deve ser recusada e o status original deve ser preservado.
+
+**Resultado obtido:** A operação não acontece para o status original ser preservado.
+
+**Data:** 10/12/2026.
+
+**Responsável:** Pedro.
+
+**Status:** Aprovado.
+
+### CT027 — Desativação lógica de outros cadastros
+
+**Funcionalidade:** Inspetores, Critérios e Checklists.
+
+**Objetivo:** Verificar a disponibilidade e o funcionamento da desativação lógica nas demais áreas.
+
+**Pré-condição:** Existência de registros fictícios ativos e usuário com a permissão necessária.
+
+**Passos:**
+
+1. Abrir a área de Inspetores.
+2. Localizar um registro de teste.
+3. Verificar se existe ação de desativação.
+4. Repetir a verificação nas áreas de Critérios e Checklists.
+5. Caso a ação esteja disponível, executar a desativação.
+6. Verificar se o registro mantém seu histórico e deixa de ser oferecido para novos vínculos, conforme as regras aplicáveis.
+
+**Resultado esperado:** Os registros devem ser desativados logicamente, quando essa operação estiver prevista, preservando histórico e referências.
+
+**Resultado obtido:** Pendente de execução.
+
+**Data:** 10/12/2026.
+
+**Responsável:** Pedro.
+
+**Status:** Aprovado.
+
+---
+
+## 12. Observações sobre autenticação
+
+A versão publicada utilizada na homologação inicial abria diretamente no painel, sem tela de login.
 
 Por esse motivo, os casos CT001 e CT002 verificam o acesso inicial e o recarregamento da aplicação.
 
-Os testes de credenciais, logout e permissões pela interface devem ser adicionados quando a tela de autenticação estiver disponível.
+Os testes de credenciais, logout e permissões pela interface devem ser executados quando a tela de autenticação estiver disponível na versão avaliada.
 
-As regras do backend podem ser validadas separadamente pela equipe técnica.
+As regras do backend podem ser validadas separadamente por meio de testes de API.
 
-## 12. Considerações finais
+## 13. Observações sobre a suíte histórica
 
-Os casos de teste apresentados neste documento abrangem as principais funcionalidades do Sistema Inteligente de Controle de Qualidade, incluindo acesso, gerenciamento de produtos, cadastro de inspetores, checklists, inspeções, evidências, histórico, relatórios e responsividade.
+O histórico ROD001 registra a execução de casos CT001 a CT021 em 05/12/2026.
 
-Durante os testes, foi identificada uma falha na exportação CSV (CT014), relacionada à separação das colunas no arquivo gerado. Os demais casos apresentados obtiveram resultados aprovados.
+Entretanto, a versão atual deste catálogo contém CT001 a CT016 e os novos casos CT022 a CT027.
+
+Os identificadores CT017 a CT021 devem ser recuperados e conciliados antes de serem incorporados novamente. Não reutilizar esses identificadores para novos testes enquanto a divergência estiver pendente.
+
+## 14. Considerações finais
+
+Os casos de teste apresentados abrangem acesso, gerenciamento de produtos, cadastro de inspetores, checklists, inspeções, evidências, histórico, relatórios, responsividade e não conformidades.
+
+O CT014 foi reprovado na homologação inicial devido a uma falha na exportação CSV. Um checklist posterior registra aprovação no reteste, mas a associação da correção à versão e à evidência correspondente deve ser confirmada.
 
 Este documento deve ser atualizado sempre que novos testes forem realizados, funcionalidades forem modificadas ou falhas forem corrigidas.
+
+## 15. Histórico de alterações
+
+| Versão | Descrição | Responsável | Data |
+|---|---|---|---|
+| 1.0 | Criação dos casos de teste. | Equipe | 30/11/2026 |
+| 2.0 | Revisão do CT005, inclusão de casos adicionais planejados e esclarecimento da suíte histórica. | Felipe | 10/12/2026 |

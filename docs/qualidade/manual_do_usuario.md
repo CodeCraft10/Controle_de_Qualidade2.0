@@ -8,7 +8,7 @@ O Sistema Inteligente de Controle de Qualidade auxilia o gerenciamento de produt
 ## 2. Acesso ao sistema
 
 1. Abra o navegador.
-2. Acesse: https://codecraft.devlook.xyz/
+2. Acesse: [ https://codecraft.devlook.xyz/](https://controle-qualidade-v2.onrender.com/)
 3. Aguarde o carregamento do painel inicial.
 4. Utilize o menu de navegação para acessar as áreas disponíveis.
 
@@ -24,7 +24,7 @@ Antes de realizar qualquer operação, confira se está na área correta e utili
 
 A área de produtos é destinada ao gerenciamento dos produtos que poderão ser associados aos lotes e às inspeções.
 
-Fluxo geral:
+### Fluxo geral:
 1. Acesse a área de Produtos pelo menu.
 2. Consulte os registros disponíveis.
 3. Para cadastrar, utilize a ação de novo cadastro, se disponível.
@@ -37,7 +37,7 @@ Cadastros utilizados por outros registros podem ser desativados, em vez de apaga
 
 Os lotes identificam conjuntos de produtos que serão acompanhados pelo controle de qualidade.
 
-Fluxo geral:
+### Fluxo geral:
 1. Acesse a área de Lotes.
 2. Consulte os lotes cadastrados.
 3. Para criar um lote, utilize a ação de novo cadastro, se disponível.
@@ -53,11 +53,22 @@ A área de inspetores/contas permite consultar e, conforme a permissão disponí
 
 O sistema prevê perfis de acesso diferentes. As operações disponíveis podem variar conforme o perfil. Não compartilhe credenciais ou dados de acesso.
 
+### 6.1 Perfis previstos
+
+A documentação do backend identifica os seguintes perfis:
+
+- **ADMIN**
+- **INSPETOR**
+
+As operações permitidas para cada perfil devem seguir as regras implementadas no backend.
+
+Este manual não atribui permissões específicas a cada perfil sem a confirmação da matriz de permissões efetivamente implementada.
+
 ## 7. Critérios e checklists
 
 Os critérios representam os itens que serão avaliados durante uma inspeção. Os checklists agrupam critérios para orientar a verificação.
 
-Fluxo geral:
+### Fluxo geral:
 1. Cadastre ou consulte os critérios necessários.
 2. Acesse a área de Checklists.
 3. Crie um checklist, se a ação estiver disponível.
@@ -69,7 +80,7 @@ A abertura de uma inspeção exige um checklist ativo com pelo menos um critéri
 
 ## 8. Realização de inspeções
 
-Fluxo geral:
+### Fluxo geral:
 1. Acesse a área de Inspeções.
 2. Inicie uma nova inspeção, se a opção estiver disponível.
 3. Selecione um lote e um checklist ativos.
@@ -119,7 +130,21 @@ O painel apresenta indicadores relacionados às inspeções. O histórico e os r
 
 A exportação CSV pode respeitar a página solicitada e o limite de registros definido pela API.
 
-## 12. Boas práticas
+## 12. Referência visual das funcionalidades
+
+| Área | Captura recomendada |
+|---|---|
+| Produtos | Listagem e formulário de cadastro |
+| Lotes | Listagem e formulário de cadastro |
+| Inspetores | Tela de consulta e gerenciamento |
+| Critérios e checklists | Cadastro de critérios e criação de checklist |
+| Inspeções | Preenchimento de uma inspeção |
+| Não conformidades | Registro e acompanhamento de uma ocorrência |
+| Evidências | Área de anexos e visualização |
+| Painel | Indicadores apresentados no sistema |
+| Relatórios | Filtros e exportação CSV |
+
+## 13. Boas práticas
 
 - Utilize somente dados fictícios no ambiente de demonstração.
 - Confira os dados antes de salvar ou finalizar uma inspeção.
@@ -129,7 +154,7 @@ A exportação CSV pode respeitar a página solicitada e o limite de registros d
 - Comunique erros à equipe responsável, informando os passos para reproduzi-los.
 - Ao enviar um relato de problema, inclua uma captura de tela sem credenciais ou informações pessoais.
 
-## 13. Suporte
+## 14. Suporte
 
 Em caso de dúvida ou comportamento inesperado, comunique a equipe do projeto informando:
 - Área em que ocorreu o problema.
@@ -139,3 +164,22 @@ Em caso de dúvida ou comportamento inesperado, comunique a equipe do projeto in
 - Captura de tela, se possível.
 
 Este manual deve ser revisado sempre que a interface ou o fluxo de uso forem alterados.
+
+## 15. Suporte
+
+Em caso de dúvida ou comportamento inesperado, comunique a equipe do projeto informando:
+
+- Área em que ocorreu o problema.
+- Passos realizados.
+- Resultado esperado.
+- Resultado observado.
+- Captura de tela, se possível.
+
+Este manual deve ser revisado sempre que a interface ou o fluxo de uso forem alterados.
+
+## 16. Histórico de alterações
+
+| Versão | Descrição | Responsável | Data |
+|---|---|---|---|
+| 1.0 | Criação do manual do usuário. | Equipe | 30/11/2026 |
+| 2.0 | Revisão das instruções, inclusão de perfis previstos e planejamento de referências visuais. | Felipe | 10/12/2026 |

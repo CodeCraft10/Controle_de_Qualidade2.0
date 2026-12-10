@@ -1,12 +1,6 @@
 # Plano de Testes
 ## Sistema Inteligente de Controle de Qualidade
 
-### Histórico de alterações
-
-| Versão | Descrição | Responsável |
-|---|---|---|
-| 1.1 | Atualização do plano conforme a arquitetura atual e ampliação do escopo de testes. | Felipe |
-
 ## 1. Objetivo
 
 Definir o escopo, a estratégia, os critérios e as responsabilidades dos testes do Sistema Inteligente de Controle de Qualidade. O objetivo é verificar se as funcionalidades implementadas atendem aos requisitos do projeto e identificar problemas antes da entrega.
@@ -47,12 +41,13 @@ A versão publicada descrita no README abre diretamente no painel e não apresen
 
 A arquitetura permite persistência JSON local ou MySQL, conforme a configuração do ambiente. O ambiente utilizado em cada execução deve ser registrado no relatório.
 
-### 3.3 Fora do escopo desta rodada
+### 3.3 Fora do escopo inicial
 
 - Testes de carga e estresse.
 - Auditoria completa de segurança ou teste de invasão.
 - Avaliação formal de acessibilidade com leitores de tela.
-- Integração com recursos de inteligência artificial, ainda previstos para etapa futura.
+- Integrações futuras ainda não implementadas.
+- Validações de funcionalidades que não estejam disponíveis na versão avaliada.
 
 ## 4. Estratégia de testes
 
@@ -65,6 +60,7 @@ Tipos de teste:
 - **Regressão:** repete testes de funcionalidades já verificadas após correções.
 - **Usabilidade:** observa clareza, facilidade de navegação e mensagens apresentadas.
 - **Responsividade:** verifica o comportamento em diferentes larguras de tela.
+- **API:** verifica endpoints, códigos HTTP, validações, autenticação e autorização.
 
 ## 5. Ambiente de testes
 
@@ -89,25 +85,69 @@ Tipos de teste:
 
 Um caso será aprovado quando o resultado observado corresponder ao resultado esperado. Será reprovado quando houver diferença reproduzível. Será bloqueado quando não for possível executar por indisponibilidade ou dependência ausente. Não executar um teste não significa que ele foi aprovado.
 
-## 8. Critérios de encerramento
+## 8. Classificação de gravidade dos bugs
 
-A rodada poderá ser considerada concluída quando:
+- **Crítica:** compromete gravemente o funcionamento do sistema, a integridade dos dados ou impede sua utilização de maneira geral.
+- **Alta:** impede uma funcionalidade essencial ou compromete significativamente um fluxo importante.
+- **Média:** prejudica uma funcionalidade, mas existe alternativa para continuar o uso.
+- **Baixa:** problema visual, textual ou inconveniência de menor impacto.
+
+## 9. Critérios de encerramento
+
+Uma rodada poderá ser considerada concluída quando:
+
 - Todos os casos previstos tiverem um status registrado.
-- Bugs encontrados estiverem documentados com passos de reprodução.
+- Os bugs encontrados estiverem documentados com passos de reprodução.
 - Os casos reprovados tiverem sido comunicados à equipe.
-- Correções entregues tiverem sido retestadas.
+- As correções entregues tiverem sido retestadas.
+- As evidências relevantes estiverem organizadas.
 - O relatório de homologação estiver preenchido com os resultados reais.
+- As pendências e limitações estiverem descritas.
+- 
+## 10. Registro de evidências
 
-## 9. Registro de evidências
+Quando possível, anexar capturas de tela que demonstrem o comportamento observado.
 
-Quando possível, anexar capturas de tela que demonstrem o comportamento observado. Nomear os arquivos com o ID do caso, por exemplo `CT010-upload-foto.png`. As evidências devem utilizar dados fictícios e não podem mostrar credenciais ou tokens.
+Nomear os arquivos com o identificador do caso ou do bug, por exemplo:
 
-## 10. Responsabilidades
+- `CT010-registro-nao-conformidade.png`
+- `CT014-exportacao-csv.png`
+- `BUG006-csv-delimitador.png`
 
-- **Felipe — Testes, documentação e gestão da qualidade:** preparar e executar casos de teste, registrar evidências, documentar bugs, manter a matriz de rastreabilidade e elaborar o relatório.
+As evidências devem:
+
+- Utilizar dados fictícios.
+- Não mostrar credenciais, tokens ou informações pessoais.
+- Ser armazenadas em pastas organizadas.
+- Estar relacionadas ao caso ou bug correspondente.
+- 
+## 11. Responsabilidades
+
+- **Felipe — Testes, documentação e gestão da qualidade:** preparar e executar casos de teste, registrar evidências, documentar bugs, manter a matriz de rastreabilidade e elaborar os relatórios.
 - **Desenvolvedores:** analisar e corrigir os problemas encaminhados, informando a alteração realizada para permitir o reteste.
-- **Equipe:** revisar os resultados e participar da homologação final.
+- **Equipe:** revisar os resultados, discutir as pendências e participar da homologação final.
 
-## 11. Situação do plano
+## 12. Documentos relacionados
 
-Plano atualizado. A execução dos casos deve ser registrada em `casos_de_teste.md`; este documento, por si só, não representa a aprovação do sistema.
+- `casos_de_teste.md`: passos, resultados esperados e observados.
+- `registro_de_bugs.md`: descrição, gravidade, responsável e situação dos problemas.
+- `matriz_de_rastreabilidade.md`: relação entre requisitos e casos de teste.
+- `relatorio_homologação.md`: consolidação da avaliação de uma versão.
+- `checklist_de_testes_regressao.md`: verificações repetidas após alterações.
+- `historico_execucao_de_testes.md`: registro das rodadas de execução.
+- `testes_de_api.md`: planejamento e resultados dos testes de API, quando aplicável.
+- `manual_do_usuario.md`: orientações para utilização do sistema.
+
+## 13. Situação do plano
+
+Este documento define o planejamento e os critérios de teste. Sua existência não representa a aprovação do sistema.
+
+A execução dos casos deve ser registrada em `casos_de_teste.md`, no histórico de execução e nos relatórios correspondentes.
+
+## 14. Histórico de alterações
+
+| Versão | Descrição | Responsável | Data |
+|---|---|---|---|
+| 1.0 | Criação do plano de testes. | Equipe | 30/11/2026 |
+| 1.1 | Atualização do plano conforme a arquitetura documentada e ampliação do escopo. | Felipe | 30/11/2026 |
+| 2.0 | Revisão das modalidades de teste, ambiente, classificação de bugs e critérios de execução. | Felipe | 10/12/2026 |
