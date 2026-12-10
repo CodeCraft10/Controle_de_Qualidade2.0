@@ -3,13 +3,24 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/env.php';
 
-function banco(): PDO
+class ConfiguracaoBancoException extends RuntimeException {}
+
+function schemaBanco(): string
+{
+    $schema = ambiente('DATABASE_SCHEMA', 'public');
+    if (!preg_match('/\A[a-z_][a-z0-9_]{0,62}\z/', $schema)) {
+        throw new ConfiguracaoBancoException('DATABASE_SCHEMA inválido.');
+    }
+    return $schema;
+}
+
+function banco(bool $diagnostico = false): PDO
 {
     static $pdo;
-    if ($pdo === null) {
+    if ($pdo === null || $diagnostico) {
         $url = parse_url(ambiente('DATABASE_URL'));
         if (empty($url['host']) || empty($url['path'])) {
-            throw new RuntimeException('Configure DATABASE_URL com a URL do PostgreSQL.');
+            throw new ConfiguracaoBancoException('Configure DATABASE_URL com a URL do PostgreSQL.');
         }
         $dsn = sprintf(
             'pgsql:host=%s;port=%d;dbname=%s',
@@ -21,13 +32,35 @@ function banco(): PDO
         if (in_array($opcoes['sslmode'] ?? null, ['disable', 'allow', 'prefer', 'require', 'verify-ca', 'verify-full'], true)) {
             $dsn .= ';sslmode=' . $opcoes['sslmode'];
         }
-        $pdo = new PDO($dsn, rawurldecode($url['user'] ?? ''), rawurldecode($url['pass'] ?? ''), [
+        if ($diagnostico) {
+            $dsn .= ';connect_timeout=5';
+        }
+        $schema = schemaBanco();
+        $conexao = new PDO($dsn, rawurldecode($url['user'] ?? ''), rawurldecode($url['pass'] ?? ''), [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_OBJ,
         ]);
-        $pdo->exec("SET TIME ZONE 'UTC'");
+        if ($diagnostico) {
+            $conexao->exec('SET statement_timeout = 3000');
+        }
+        $conexao->exec("SET TIME ZONE 'UTC'");
+        $conexao->exec('SET search_path TO "' . $schema . '"');
+        $atual = $conexao->query('SELECT current_schema()')->fetchColumn();
+        if ($atual !== $schema) {
+            throw new ConfiguracaoBancoException('Schema configurado inexistente ou inacessível.');
+        }
+        if ($diagnostico) {
+            return $conexao;
+        }
+        $pdo = $conexao;
     }
     return $pdo;
+}
+
+function verificarBanco(): bool
+{
+    $resultado = banco(true)->query('SELECT 1')->fetchColumn();
+    return $resultado === 1 || $resultado === '1';
 }
 
 function executar(string $sql, array $parametros = []): array

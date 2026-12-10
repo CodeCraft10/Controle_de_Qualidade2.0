@@ -1,0 +1,19 @@
+# Versionamento
+.git
+.github
+
+# Credenciais
+.env
+.env.*
+
+# Arquivos locais
+uploads/
+*.log
+.DS_Store
+.idea/
+.vercel/
+
+# Dependencias e arquivos gerados
+node_modules/
+coverage/
+frontend/dist/
