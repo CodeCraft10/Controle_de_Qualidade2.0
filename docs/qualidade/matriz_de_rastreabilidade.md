@@ -59,5 +59,5 @@ A matriz relaciona os requisitos funcionais aos casos de teste planejados.
 
 | Versão | Descrição | Responsável | Data |
 |---|---|---|---|
-| 1.0 | Criação da matriz de rastreabilidade. | Equipe | A confirmar |
+| 1.0 | Criação da matriz de rastreabilidade. | Equipe | 30/11/2026 |
 | 2.0 | Revisão dos status, referências de bugs e inclusão de cobertura adicional planejada. | Felipe | 10/12/2026 |
