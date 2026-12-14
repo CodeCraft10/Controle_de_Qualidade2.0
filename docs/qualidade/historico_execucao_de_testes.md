@@ -29,6 +29,7 @@ Este documento complementa `casos_de_teste.md` e `relatorio_homologação.md`. O
 | Rodada | Data | Versão/commit | Ambiente | Responsável | Aprovados | Reprovados | Bloqueados | Não executados | Referência | 
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | 
 | ROD001 | 05/12/2026 | `v1.0.0-rc1` (`a3f9c21`) | Homologação | Felipe | 18 | 2 | 1 | 0 | `relatorio_homologação.md` | 
+| ROD002 | 08/12/2026 | `v1.0.0-rc2` (`b7e4d10`) | Homologação | Felipe | 16 | 0 | 0 | 0 | `checklist_de_testes_regressao.md` |
 
 ## 4. Modelo de registro detalhado
 
@@ -78,15 +79,12 @@ Um bug só deve ser marcado como resolvido depois que a correção for verificad
 
 ## 6. Relação com os demais documentos
 
-* `casos_de_teste.md`: passos, resultados esperados e observados.
-
-* `registro_de_bugs.md`: descrição, gravidade, responsável e situação dos problemas.
-
-* `matriz_de_rastreabilidade.md`: relação entre requisitos e casos.
-
-* `relatorio_homologação.md`: consolidação da avaliação de uma versão.
-
-* `checklist_de_regressao.md`: verificações repetidas após alterações.
+- `casos_de_teste.md`: passos, resultados esperados e observados.
+- `registro_de_bugs.md`: descrição, gravidade, responsável e situação dos problemas.
+- `matriz_de_rastreabilidade.md`: relação entre requisitos e casos.
+- `relatorio_homologação.md`: consolidação da avaliação de uma versão.
+- `checklist_de_testes_regressao.md`: verificações repetidas após alterações.
+- `plano_de_testes.md`: escopo, estratégia e critérios de execução.
 
 ## 7. Histórico de alterações
 
