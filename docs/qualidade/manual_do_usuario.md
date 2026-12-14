@@ -130,19 +130,20 @@ O painel apresenta indicadores relacionados às inspeções. O histórico e os r
 
 A exportação CSV pode respeitar a página solicitada e o limite de registros definido pela API.
 
-## 12. Referência visual das funcionalidades
+### 12. Referência visual das funcionalidades
 
-| Área | Captura recomendada |
-|---|---|
-| Produtos | Listagem e formulário de cadastro |
-| Lotes | Listagem e formulário de cadastro |
-| Inspetores | Tela de consulta e gerenciamento |
-| Critérios e checklists | Cadastro de critérios e criação de checklist |
-| Inspeções | Preenchimento de uma inspeção |
-| Não conformidades | Registro e acompanhamento de uma ocorrência |
-| Evidências | Área de anexos e visualização |
-| Painel | Indicadores apresentados no sistema |
-| Relatórios | Filtros e exportação CSV |
+O menu lateral permite acessar as diferentes áreas do sistema:
+
+- **Produtos:** gerenciamento dos produtos cadastrados.
+- **Lotes:** consulta e gerenciamento dos lotes.
+- **Critérios:** gerenciamento dos critérios de qualidade.
+- **Checklists:** criação e consulta de checklists.
+- **Inspetores:** gerenciamento de inspetores.
+- **Inspeções:** realização e acompanhamento de inspeções.
+- **Histórico:** consulta dos registros anteriores.
+- **Não conformidades:** acompanhamento das ocorrências identificadas.
+- **Painel:** visualização dos principais indicadores do sistema.
+- **Relatórios:** consulta e exportação de informações.
 
 ## 13. Boas práticas
 
